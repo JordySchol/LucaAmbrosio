@@ -22,7 +22,7 @@ oid='0000-0003-2424-1274'
 groups=get('orc','https://pub.orcid.org/v3.0/'+oid+'/works')['group']
 fields='id,doi,title,referenced_works,cited_by_count,authorships'
 luca=query('oa','author.orcid:'+oid,fields)
-jordy=query('joa','author.orcid:0000-0001-5489-2591','id,doi,title,authorships')
+jordy=query('joa','author.orcid:0000-0001-5489-2591','id,doi,title,authorships,referenced_works,publication_date')
 def doi(x):return (x.get('doi') or '').lower()
 def norm(x):return re.sub(r'[^a-z0-9]','',x.lower())
 def esc(s):return html.escape(str(s),quote=True)
@@ -89,7 +89,14 @@ ranking=sorted(works,key=count,reverse=True)
 nums=list(map(count,ranking))
 refs=[[title(x),*label(js[j]),doi(x)] for k,x in works.items() if k not in shared for j in sorted(set(x['referenced_works'])&js.keys())]
 years=Counter(map(yr,articles))
-out=dict(date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
+stamp=datetime.date.fromisoformat(today)
+monday=(stamp-datetime.timedelta(days=stamp.weekday())).isoformat()
+reverse=[]
+for key,x in js.items():
+ hits=sorted(set(x['referenced_works'])&works.keys(),key=count,reverse=True)
+ if hits:reverse.append([x.get('publication_date') or '',*label(x),key in shared,[label(works[w]) for w in hits]])
+reverse.sort(reverse=True)
+out=dict(week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
 print({k:v for k,v in out.items() if isinstance(v,(str,int))},len(refs),len(shared),sum(nums))
 articles.sort(key=yr,reverse=True)
 papers=papers[:papers.index('<article class="paper"')]+'\n'.join(articles)+papers[papers.rindex('</article>')+10:]

@@ -72,10 +72,11 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;padding:10px 0}
 .joke{background:#fae9dc;border:none}.joke .row{border-color:#ddcabe}.joke small{color:#774230}
 #more{background:#123f38;color:white;border-radius:50px;text-decoration:none;padding:14px 22px}
 @media(max-width:820px){.grid,.trio{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:1fr;gap:6px}.bar small{writing-mode:vertical-rl}.trio .large{display:inline-block;margin-right:10px}.chart{gap:2%}.rank b{font-size:20px}.panel{padding:18px}}
+.period{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 26px}.period h3{margin:0}.period .large{color:#176859}.target{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.target select{background:#fffef9;border:1px solid #9cb9ac;border-radius:10px;padding:10px;font-size:16px;color:inherit}.gap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0;border-top:1px solid #cedbd4}.gap a{font-size:16px;line-height:1.4}.gap strong{color:#99472e;letter-spacing:0;font:600 16px Arial}.gap small{display:block;margin-top:5px}.return{margin-top:30px;padding-top:22px;border-top:1px solid #d8bcaa}.return .row a{display:block}.return .row a+a{font-size:14px;margin-top:8px;color:#406155}.return .row a+a:before{content:'↳  '}.return .row small{white-space:pre-line}
 </style><header><a class="brand" href="./" aria-label="Luca Ambrosio home"><strong>LA</strong></a><nav><a href="research.html">Research</a><a href="publications.html">Publications</a></nav></header>
 <main><small id="stamp">Luca Ambrosio / Research</small><h1>Statistics</h1><div id="dash">Loading research data…</div></main>
 <footer><a href="publications.html">All publications →</a><a href="https://orcid.org/0000-0003-2424-1274">ORCID ↗</a></footer>
-<script src="research.js"></script><script>
+<script src="research.js?v=2"></script><script>
 const d=research,fmt=n=>n.toLocaleString('en-US'),sum=a=>a.reduce((s,v)=>s+v,0),c=d.counts,n=c.length,total=sum(c),pct=x=>(100*x/total).toFixed(1)+'%',top5=sum(c.slice(0,5)),top10=sum(c.slice(0,10)),joint=sum(d.shared.map(x=>x[2]));
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const link=(t,u)=>/^https:\/\/(doi.org|openalex.org)\//.test(u)?'<a href="'+safe(u)+'">'+safe(t)+'</a>':safe(t);
@@ -86,14 +87,21 @@ const events=a=>a.map(([dt,t,u,k,v])=>'<div class="row"><small>'+safe(dt)+'</sma
 const region=new Intl.DisplayNames(['en'],{type:'region'}),peak=Math.max(...d.years.map(r=>r[1]));
 const bars=d.years.map(([y,v],i)=>'<div class="bar">'+v+'<span style="height:'+155*v/peak+'px;--delay:'+i*48+'ms"></span><small>'+y+'</small></div>').join('');
 const blocks=[top5,top10-top5,total-top10].map(v=>'<i style="width:'+100*v/total+'%"></i>').join('');
+const h=c.filter((v,i)=>v>i).length,back=d.reverse||[],solo=back.filter(r=>!r[3]),refsFor=arr=>sum(arr.map(r=>r[4].length));
+const returned=arr=>arr.map(([dt,t,u,joint,hits])=>'<div class="row"><small>'+safe(dt)+'<br>'+hits.length+' cited</small><div>'+link(t,u)+hits.map(([k,v])=>link(k,v)).join('')+'</div></div>').join('');
 document.querySelector('#stamp').textContent='Luca Ambrosio / Updated '+d.date;
 document.querySelector('#dash').innerHTML=`
 <section class="metrics"><div><small>Works</small><b>${d.n}</b></div><div><small>Citations</small><b>${fmt(total)}</b></div><div><small>h-index</small><b>${c.filter((v,i)=>v>i).length}</b></div></section>
+<div class="grid"><section class="panel period"><div><h3>New citations this week</h3><small>Since Monday · ${d.monday}</small></div><b class="large">${d.week}</b></section><section class="panel period"><div><h3>New citations this month</h3><small>Since ${d.date.slice(0,7)}-01</small></div><b class="large">${d.month}</b></section></div>
+<p class="note">Each reference counts once per citing and cited paper pair. Dates follow the citing paper’s publication date through ${d.date} (UTC). Indexing delays can change these totals.</p>
 <p class="note">Daily ORCID updates supplement the curated archive. Citation metrics use ${n} DOI matches in <a href="https://openalex.org/A5001169392"><u>OpenAlex</u></a>. Counts differ from Dimensions and the earlier Europe PMC snapshot.</p>
 <div class="grid"><section class="panel"><small>Output</small><h2>Works by year</h2><div class="chart">${bars}</div></section>
 <section class="panel"><small>Distribution</small><h2>Citation concentration</h2><b class="large">${pct(top10)}</b>of citations come from the ten most cited works.
 <div class="split">${blocks}</div><p>Top five · ${pct(top5)} &nbsp; / &nbsp; Next five · ${pct(top10-top5)} &nbsp; / &nbsp; Rest · ${pct(total-top10)}</p></section></div>
 <section class="panel"><small>OpenAlex</small><h2>Publication impact</h2><div class="trio">${number((total/n).toFixed(1),'mean citations per work')}${number((c[Math.floor(n/2)]+c[Math.floor((n-1)/2)])/2,'median citations')}${number(c.filter(v=>v>=10).length,'works with 10+ citations')}</div><h3>Most cited works</h3>${ranks(d.top)}</section>
+<section class="panel"><small>Publication impact</small><h2>How to improve the h-index</h2>
+<label class="target">Current h-index · ${h} &nbsp; / &nbsp; Target <select id="goal">${Array.from({length:Math.min(5,n-h)},(_,i)=>'<option>'+ (h+i+1)+'</option>').join('')}</select></label>
+<div id="path" aria-live="polite"></div><p class="note">This is the smallest gap using the highest-cited papers at today’s counts. Other papers can also reach the threshold. Extra citations to works already above it do not reduce this gap.</p></section>
 <section class="panel"><small>Citation network</small><h2>Who cites Luca?</h2><p>${fmt(d.authors)} author profiles across ${fmt(d.network)} citing works. Affiliations span ${d.regions} countries and regions.</p>
 <div class="trio"><div><h3>Authors</h3>${lines(d.people)}</div><div><h3>Countries and regions</h3>${lines(d.countries.map(([k,v])=>[region.of(k),v]))}</div><div><h3>Institutions</h3>${lines(d.institutions)}</div></div>
 <p class="note">Each citing work counts once per author, institution or region. Includes self-citations. ${fmt(d.geo)} works have affiliation locations.</p></section>
@@ -101,8 +109,19 @@ document.querySelector('#dash').innerHTML=`
 <div class="trio">${number(d.shared.length,'joint papers')}${number(joint,'citations to joint papers')}${number(d.refs.length,'references to Jordy without him on the citing team')}</div>
 <p style="margin-top:20px">The ${d.shared.length} joint papers average ${(joint/d.shared.length).toFixed(1)} citations each. The other matched works average ${((total-joint)/(n-d.shared.length)).toFixed(1)}. Jordy has requested a longer follow-up.</p>
 <p class="note">Across ${new Set(d.refs.map(x=>x[3])).size} papers with Luca and without Jordy, each reference to a distinct Jordy Schol work counts once per paper. Another ${d.withJ} references come from joint papers. Author lists cannot tell us who picked the references.</p>
-<details><summary>Joint papers and citations</summary>${ranks(d.shared)}</details><details><summary>Check the receipts (${d.refs.length})</summary>${events(d.refs.map(([t,k,v,u])=>['Reference',t,u,k,v]))}</details></section>
+<details><summary>Joint papers and citations</summary>${ranks(d.shared)}</details><details><summary>Check the receipts (${d.refs.length})</summary>${events(d.refs.map(([t,k,v,u])=>['Reference',t,u,k,v]))}</details>
+<div class="return"><small>From Isehara to Rome</small><h2>Jordy sends his love back</h2>
+<p>Of ${d.jordyWorks} papers matched to Jordy’s ORCID in OpenAlex, ${back.length} cite Luca’s work. That’s ${refsFor(back)} references, including ${refsFor(solo)} from papers without Luca on the author list.</p>
+<p class="note">Open each list to see Jordy’s papers and the Luca papers they cite underneath. Counts depend on the reference lists available in OpenAlex.</p>
+<details><summary>Jordy’s papers without Luca (${solo.length})</summary>${returned(solo)}</details>
+<details><summary>Joint papers citing Luca’s work (${back.length-solo.length})</summary>${returned(back.filter(r=>r[3]))}</details></div></section>
 <section class="panel"><small>Latest references</small><h2>Recent citations</h2><p class="note">Sorted by publication date of the citing work. Each row links the citing paper to one work it cites.</p>${events(d.recent.slice(0,10))}<div id="extra" hidden>${events(d.recent.slice(10))}</div><button id="more" aria-controls="extra" aria-expanded="false">Show 40 more ↓</button></section>`;
+const goal=document.querySelector('#goal');
+function gaps(){
+ const target=Number(goal.value), eligible=d.impact.filter(r=>r[2]>=target).length, shortlist=d.impact.slice(eligible,target), need=sum(shortlist.map(r=>target-r[2])), candidates=d.impact.filter(r=>r[2]<target&&r[2]>=shortlist.at(-1)[2]);
+ document.querySelector('#path').innerHTML='<p><b>'+eligible+' papers</b> already have at least '+target+' citations. To reach '+target+', another '+shortlist.length+' '+(shortlist.length===1?'paper needs':'papers need')+' to reach that count. The minimum is <b>'+need+' additional citations</b> across those papers.</p>'+(candidates.length>shortlist.length?'<p>Some papers are tied. Only '+shortlist.length+' of the following need to reach the target.</p>':'')+candidates.map(([t,u,v])=>'<div class="gap"><div>'+link(t,u)+'<small>'+v+' of '+target+' citations</small><div class="track"><div class="fill" style="width:'+100*v/target+'%"></div></div></div><strong>+'+(target-v)+'</strong></div>').join('');
+}
+goal.onchange=gaps;gaps();
 const more=document.querySelector('#more'),extra=document.querySelector('#extra');
 more.onclick=()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden));more.textContent=extra.hidden?'Show 40 more ↓':'Show fewer ↑';if(extra.hidden)more.scrollIntoView({block:'center'})};
 const obs=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}}));

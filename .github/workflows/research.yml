@@ -1,0 +1,39 @@
+name: Refresh ORCID and citation dashboard
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['refresh.py']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: research-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild publication list and statistics
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 refresh.py
+      - name: Save verified snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add publications.html research.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh research data"
+            git push
+          fi
+          mkdir _site
+          cp *.html research.js _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

@@ -4,7 +4,7 @@ on:
     - cron: '17 4 * * *'
   workflow_dispatch:
   push:
-    paths: ['refresh.py']
+    paths: ['refresh.py', '.github/workflows/research.yml']
 permissions:
   contents: write
   pages: write
@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    environment: github-pages
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

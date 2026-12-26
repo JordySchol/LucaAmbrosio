@@ -158,3 +158,14 @@ apply(lang);
  dot.style.left=(start+window.scrollX)+'px';dot.style.top=top+'px';
  requestAnimationFrame(frame);
 })();
+
+// Website-wide last update, based on the latest public repository commit.
+(()=>{
+ const footer=document.querySelector('footer .creditline');if(!footer)return;
+ const stamp=document.createElement('span');stamp.className='websiteUpdated';stamp.style.cssText='font-size:.9em;text-align:center';
+ let date=new Date('2026-12-26T12:00:00Z');
+ const render=()=>{const it=document.documentElement.lang==='it';stamp.textContent=(it?'Sito aggiornato: ':'Website updated: ')+new Intl.DateTimeFormat(it?'it-IT':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Rome'}).format(date)};
+ footer.insertBefore(stamp,footer.lastElementChild);footer.style.flexWrap='wrap';footer.style.gap='12px';render();
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ fetch('https://api.github.com/repos/JordySchol/LucaAmbrosio/commits?per_page=1',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{const d=new Date(rows[0]?.commit?.committer?.date);if(Number.isFinite(+d)){date=d;render()}}).catch(()=>{});
+})();

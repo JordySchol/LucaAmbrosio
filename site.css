@@ -134,3 +134,21 @@ main .japan .japanText,main .japan .japanText p{width:100%;max-width:none}
 @media(max-width:540px){
 body main>.hero>div:first-child>small,body main>.heading>div>small,body main>.pageTop>small,body main:has(>.pubTitle)>small:first-child{min-height:36px}
 }
+
+/* Shared bilingual interior page title layout; homepage hero remains independent. */
+@media screen {
+ html body main:has(>.pageTop,>.heading,>.pubTitle,>.hero .headshot){padding-top:clamp(28px,3.5vw,50px);}
+ html body main>:is(.pageTop,.heading,.pubTitle),html body main>.hero:has(.headshot){margin:0;width:100%;max-width:none;padding-top:0;text-align:left;align-items:flex-start;}
+ html body main>.pageTop{margin-inline:0;}
+ html body main>.heading>div:first-child,html body main>.hero:has(.headshot)>div:first-child{min-width:0;align-self:start;}
+ html body main>:is(.pageTop,.heading,.pubTitle) h1,html body main>.hero:has(.headshot) h1{font:500 clamp(36px,6.2vw,88px)/1.06 Arial,sans-serif;letter-spacing:-.065em;margin:16px 0 24px;text-align:left;overflow-wrap:break-word;}
+ html body main>.pageTop>small,html body main>.heading>div:first-child>small,html body main>.hero:has(.headshot)>div:first-child>small,html body main:has(>.pubTitle)>small:first-child{display:block;margin:0;min-height:18px;font:12px/18px monospace;letter-spacing:.07em;text-transform:uppercase;text-align:left;}
+ html body main>.pubTitle{align-items:center;}
+ @media(max-width:800px){
+  html body main>:is(.pageTop,.heading,.pubTitle) h1,html body main>.hero:has(.headshot) h1{font-size:clamp(34px,8vw,56px);}
+  html body main>.pubTitle{flex-wrap:wrap;}
+ }
+ @media(max-width:540px){
+  html body main>.pageTop>small,html body main>.heading>div:first-child>small,html body main>.hero:has(.headshot)>div:first-child>small,html body main:has(>.pubTitle)>small:first-child{min-height:36px;}
+ }
+}

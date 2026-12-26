@@ -59,3 +59,47 @@ html{scrollbar-gutter:stable}
  .mast #mainNav a{padding:11px 14px;font-size:16px}
  .mast #menuBtn[aria-expanded=true]+#mainNav{display:flex}
 }
+
+/* Paper grain and contours, below all interactive content. */
+html{background:#f8f8f2}
+html body{background:transparent;isolation:isolate}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1}
+body:before{inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath stroke='%23123e38' d='M29 47h1M48 16h1M24 5h1M10 17h1M31 26h1M51 3h1M58 62h1M58 49h1M63 24h1M51 11h1M62 29h1M2 34h1M52 60h1M48 14h1M33 12h1M8 49h1M48 13h1M7 43h1M30 11h1M63 26h1M18 8h1M4 62h1M24 18h1M58 56h1M36 45h1M54 17h1M20 12h1M40 45h1M63 25h1M39 19h1M45 36h1M9 28h1M44 31h1M1 37h1M43 28h1M34 4h1M54 32h1M48 38h1M53 22h1M50 14h1M21 3h1M25 20h1M38 14h1M1 48h1M43 21h1M55 29h1M17 52h1M57 52h1M53 10h1M8 36h1M12 4h1M10 13h1M46 19h1M62 19h1M8 24h1M2 17h1M43 49h1M15 38h1M44 41h1M46 0h1M63 26h1M7 4h1M22 22h1M43 55h1M56 15h1M10 25h1M28 63h1M60 19h1M48 15h1M13 57h1M16 56h1M11 60h1M50 46h1M58 28h1M6 25h1M6 57h1M14 13h1M27 0h1M2 46h1M55 11h1M25 29h1M41 49h1M25 0h1M37 37h1M10 41h1M51 28h1M37 10h1M53 47h1M41 38h1M45 37h1M13 25h1M62 47h1M48 39h1M26 37h1M50 49h1M45 46h1M54 25h1M62 10h1M34 20h1M8 63h1M34 53h1M14 35h1M37 35h1M34 35h1M52 31h1M46 31h1M31 58h1M31 29h1M25 47h1M63 13h1M14 49h1M10 21h1M54 5h1M17 2h1M24 33h1M11 12h1M59 58h1M36 11h1M16 45h1M8 40h1M4 10h1M17 46h1M9 29h1M4 40h1M28 37h1M45 41h1M8 14h1M44 55h1M20 20h1M32 49h1M19 55h1M8 12h1M28 10h1M37 22h1M43 25h1M13 6h1M7 22h1M21 41h1M37 31h1M61 14h1M10 17h1M16 28h1M41 27h1M52 22h1M21 17h1M56 7h1M57 36h1M53 55h1M47 62h1M46 23h1M39 34h1M60 16h1M35 63h1M37 27h1M50 17h1M62 60h1M15 37h1M50 4h1M4 47h1M37 44h1M48 3h1M18 1h1M10 23h1M57 16h1M54 13h1M47 5h1M47 45h1M13 40h1M13 61h1M21 30h1M61 46h1M44 47h1M54 47h1M4 18h1M40 7h1M4 29h1M46 61h1M46 60h1M22 38h1M17 34h1M2 56h1M36 33h1M58 37h1M37 51h1M63 57h1M11 63h1M56 43h1M17 13h1M46 58h1M46 60h1M49 26h1M22 18h1M4 11h1M39 27h1M18 51h1M32 25h1M14 1h1M4 56h1M27 40h1M40 3h1M0 2h1M16 38h1M39 1h1M5 27h1M42 40h1M11 53h1M30 0h1M12 25h1M61 53h1M14 54h1M18 9h1M18 44h1M55 6h1M32 52h1M25 3h1M36 8h1M62 40h1M20 28h1M7 50h1M39 33h1M39 35h1M2 51h1M26 27h1M24 14h1M63 19h1M40 30h1M10 55h1M44 63h1M59 46h1M17 21h1M60 12h1M28 43h1M20 30h1M28 54h1M25 43h1M16 34h1M9 56h1M41 18h1M30 50h1M2 40h1'/%3E%3C/svg%3E");opacity:.058}
+body:after{inset:-8%;background:radial-gradient(ellipse at 98% 9%,#ee946f22,transparent 37%),radial-gradient(ellipse at 0 93%,#559e8a25,transparent 37%),repeating-radial-gradient(ellipse 40% 68% at 110% -10%,transparent 0 15px,#ac51381c 16px,transparent 17px),repeating-radial-gradient(ellipse 42% 61% at -10% 105%,transparent 0 16px,#1c736521 17px,transparent 18px);mask-image:linear-gradient(111deg,#000,transparent 29%,transparent 70%,#000)}
+@media(prefers-reduced-motion:no-preference){body:after{animation:paperTide 30s ease-in-out infinite alternate}@keyframes paperTide{to{transform:translate3d(2.5%,-3%,0) rotate(2deg)}}}
+body .headshot,body .avatar,.port.local img{aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:50%;border:5px solid #fffdf7;outline:1px solid #316a59;outline-offset:3px;box-shadow:0 12px 24px #15352919;margin:6px 5px 26px;display:block}
+body .headshot{width:clamp(150px,15vw,204px);height:auto}
+body .port.local{background:none;overflow:visible;border:0;box-shadow:none}
+body .port.local img{width:min(94%,295px);height:auto;margin:10px auto}
+body article.paper .journal{color:#af411e}
+.layout .projectArt{margin:18px 0 22px;aspect-ratio:3.08;background-image:url("photos/projects.webp");background-size:204% 620%;background-position:calc(1% + var(--ac)*98%) calc(.4% + var(--ar)*19.84%);border-radius:14px;box-shadow:inset 0 0 0 1px #123e3826}
+#resume{margin:35px 0;scroll-margin-top:18px}
+#resume h3{font-size:23px;margin:28px 0 10px}
+.cvrow{display:grid;grid-template-columns:clamp(78px,12vw,156px) 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #cbd8cf;line-height:1.5;color:#46635b}
+.cvrow strong{color:#123e38}.cvrow small{color:#a93f1d;padding-top:5px}
+.cvprint{background:#113d37;color:white;font:500 14px Arial;border:none;border-radius:25px;padding:12px 20px;cursor:pointer}
+.beyond{display:grid;grid-template-columns:2fr 3fr;gap:4%;align-items:center;margin-top:40px}.beyond img{width:100%;border-radius:20px}
+.encounter{overflow:hidden;border-radius:24px;background:#113d37;color:#fffbec;margin:44px 0 20px;text-align:center}
+.encounter img{width:100%;display:block}.encounter figcaption{padding:28px 18px}.encounter strong{display:block;font:400 clamp(32px,4vw,55px) serif;letter-spacing:.2em;text-indent:.2em}.encounter small{color:#ffc0a4}.encounter p{font:italic clamp(19px,2vw,26px) Georgia;margin:12px 0 0;color:inherit}
+@media(max-width:740px){.beyond{grid-template-columns:1fr;gap:12px}.cvrow small{letter-spacing:0}}
+@media print{body:before,body:after,body .mast,body .base,body main:has(#resume)>:is(.hero,#journey,.beyond,.encounter),.cvprint{display:none!important}body:has(#resume){width:100%;font-size:10pt}#resume{margin:0;padding:0}.cvrow,.milestone{padding:6px 0;break-inside:avoid}.cards a,.cards div{break-inside:avoid}#resume h3,h2{break-after:avoid}}
+.routes .travelMap{position:relative;padding:0;margin:0 auto 18px;max-width:780px}.travelMap svg{width:100%;display:block}
+.routes .travelMap button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:transparent;width:36px;height:36px;padding:0;border:none;cursor:pointer}
+.travelMap button:after{content:'';border-radius:100%;background:#af4828;border:2px solid white;width:10px;height:10px;box-shadow:0 0 0 3px #17483822}
+.travelMap button:hover:after,.routes:has(.stops button:nth-child(1)[aria-pressed=true]) .travelMap button:first-of-type:after,.routes:has(.stops button:nth-child(2)[aria-pressed=true]) .travelMap button:nth-of-type(2):after,.routes:has(.stops button:nth-child(3)[aria-pressed=true]) .travelMap button:nth-of-type(3):after{background:#123e38;box-shadow:0 0 0 6px #ed8a6266}
+@media print{
+ @page{size:A4;margin:16mm}
+ html body:before,html body:after{display:none}
+ html body main #resume{padding-top:0}
+ #resume>small{font-size:16pt;letter-spacing:.02em}
+ #resume h2{font-size:20pt;margin:8px 0}
+ #resume h3{font-size:14pt;margin:15px 0 6px}
+ #resume .cvrow,#resume .milestone{padding:6px 0;font-size:10pt;line-height:1.3;grid-template-columns:80px auto}
+ #resume h3:nth-of-type(2),#resume+section{break-before:page}
+ #resume~section:not(.beyond){padding:8px 0;margin:0}
+ #resume~section h2{font-size:16pt;margin:12px 0}
+ #resume~section h3{font-size:11pt;margin:0}
+ #resume~section .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #resume~section .cards>*{padding:6px 10px}
+ #resume~section p{font-size:9pt;margin:3px 0}
+}

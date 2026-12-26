@@ -251,4 +251,4 @@ const more=document.querySelector('#more'),extra=document.querySelector('#extra'
 more.onclick=()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden));more.textContent=document.documentElement.lang==='it'?(extra.hidden?'Mostra altre 40 ↓':'Mostra meno ↑'):extra.hidden?'Show 40 more ↓':'Show fewer ↑';if(extra.hidden)more.scrollIntoView({block:'center'})};
 const obs=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}}));
 document.querySelectorAll('.panel').forEach(x=>obs.observe(x));
-</script><script src="site.js?v=31"></script></html>
+</script><script src="site.js?v=31"></script><style>.journalBars>div{grid-template-columns:minmax(0,35%) minmax(0,1fr) 30px}.journalBars>div>div{box-sizing:border-box;min-width:0;width:100%;padding:12px 16px;overflow:hidden}.journalBars i{box-sizing:border-box;max-width:100%;margin:0;padding:0}.journalBars>div>b{text-align:right}@media(max-width:880px){.journalBars>div{grid-template-columns:minmax(0,48%) minmax(0,1fr) 22px}.journalBars>div>div{padding:10px 8px}}</style></html>

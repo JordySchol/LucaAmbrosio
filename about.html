@@ -126,6 +126,18 @@ pins.forEach(el=>{
 (()=>{
  const root=document.getElementById('stories'),items=window.lucaStories,copy=root.querySelector('.storyCopy'),photo=root.querySelector('img'),html=document.documentElement;
  let index=0,touch;
+ function reserveHeight(){
+  const probe=copy.cloneNode(false);
+  probe.removeAttribute('aria-live');probe.setAttribute('aria-hidden','true');
+  Object.assign(probe.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:copy.getBoundingClientRect().width+'px',minHeight:'0',height:'auto'});
+  copy.parentElement.append(probe);
+  let max=0;
+  for(const item of items)for(const lang of ['en','it']){
+   probe.replaceChildren(...(item[lang]||item.en).map((line,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=line;return e}));
+   max=Math.max(max,probe.getBoundingClientRect().height);
+  }
+  probe.remove();copy.style.minHeight=Math.ceil(max)+'px';
+ }
  function show(step=0){
   index=(index+step+items.length)%items.length;
   const item=items[index],it=html.lang==='it';
@@ -138,6 +150,9 @@ pins.forEach(el=>{
  root.ontouchstart=e=>touch=e.touches[0];
  root.ontouchend=e=>{if(!touch)return;const x=touch.clientX-e.changedTouches[0].clientX,y=touch.clientY-e.changedTouches[0].clientY;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)show(x>0?1:-1);touch=null};
  new MutationObserver(()=>show()).observe(html,{attributes:true,attributeFilter:['lang']});
- show()
+ show();reserveHeight();
+ let width=copy.clientWidth;
+ new ResizeObserver(()=>{if(copy.clientWidth!==width){width=copy.clientWidth;reserveHeight()}}).observe(copy);
+ if(document.fonts)document.fonts.ready.then(reserveHeight);
 })();
 </script><style>.encounter img{-webkit-mask-image:linear-gradient(black 76%,rgba(0,0,0,.8) 84%,transparent 100%);mask-image:linear-gradient(black 76%,rgba(0,0,0,.8) 84%,transparent 100%)}</style><figure class="encounter"><img loading="lazy" src="photos/roma.webp" alt="Roma · 富士山"><figcaption><strong lang="ja">一期一会</strong><small>Ichi-go ichi-e</small><p><span data-en>Every encounter is a once-in-a-lifetime experience.</span><span data-it hidden>Ogni incontro è un’esperienza unica e irripetibile.</span></p></figcaption></figure></main><footer class="base"><div><a href="./">Luca Ambrosio, MD</a><small>Orthopaedic surgery · Rome, Italy</small></div><div><a href="https://www.policlinicocampusbiomedico.it/medici-e-specialisti/dott-luca-ambrosio">Hospital ↗</a><a href="https://orcid.org/0000-0003-2424-1274">ORCID ↗</a><a href="contact.html">Contact</a><a href="#top">↑ Top</a></div><div class="creditline"><span>© 2026 Luca Ambrosio</span><span><span>Website by</span> <a class="jordy" href="https://jordyschol.com/">Jordy Schol</a></span></div></footer><script>(()=>{const b=document.getElementById('menuBtn');const toggle=v=>{b.setAttribute('aria-expanded',v);b.textContent=v?'Close ×':'Menu ☰'};b.onclick=()=>toggle(b.getAttribute('aria-expanded')!=='true');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){toggle(false);b.focus()}})})()</script><script src="site.js?v=31"></script></body></html>

@@ -20,7 +20,7 @@ def query(k,fil,fields,size=200):
  return out
 oid='0000-0003-2424-1274'
 groups=get('orc','https://pub.orcid.org/v3.0/'+oid+'/works')['group']
-fields='id,doi,title,referenced_works,cited_by_count,authorships'
+fields='id,doi,title,referenced_works,cited_by_count,authorships,locations'
 luca=query('oa','author.orcid:'+oid,fields)
 jordy=query('joa','author.orcid:0000-0001-5489-2591','id,doi,title,authorships,referenced_works,publication_date')
 def doi(x):return (x.get('doi') or '').lower()
@@ -52,8 +52,10 @@ for group in groups:
  attr='data-doi="'+esc(d)+'"' if d else 'data-pmid="'+pm+'"'
  badges=f'<div class="badges"><div class="altmetric-embed" data-badge-type="donut" {attr}></div><span class="__dimensions_badge_embed__" data-style="small_circle" {attr}></span></div>' if d or pm else ''
  link='DOI' if d else 'PubMed' if pm else 'ORCID'
+ j=j.split(' : ')[0]
+ pdf=next((l['pdf_url'] for l in bydoi.get(url,{}).get('locations',[]) if (l.get('pdf_url') or '').startswith('https://')), '')
  urlsafe=esc(url)
- articles.insert(0,f'<article class="paper" data-c="{cat}" data-y="{y}" data-id="{urlsafe}"><div class="year">{y}</div><div><small>{label}</small><h2><a href="{urlsafe}">{esc(t)}</a></h2><p>{authors}</p><p class="journal">{esc(j)}</p></div><div class="links"><a href="{urlsafe}">{link} ↗</a>{badges}</div></article>')
+ articles.insert(0,f'<article class="paper" data-c="{cat}" data-y="{y}" data-id="{urlsafe}" data-pdf="{esc(pdf)}"><div class="year">{y}</div><div><small>{label}</small><h2><a href="{urlsafe}">{esc(t)}</a></h2><p>{authors}</p><p class="journal">{esc(j)}</p></div><div class="links"><a href="{urlsafe}">{link} ↗</a>{badges}</div></article>')
  urls.add(url);names.add(norm(t))
 works={x['id']:x for x in luca if doi(x) in urls}
 missing=sorted(x[16:] for x in urls if x.startswith('https://doi.org/') and x not in bydoi)
@@ -103,6 +105,6 @@ papers=papers[:papers.index('<article class="paper"')]+'\n'.join(articles)+paper
 papers=re.sub(r'(<select aria-label="Year">).*?</select>',lambda m:m[1]+'<option value="">All years</option>'+''.join(f'<option>{y}</option>' for y in sorted(years,reverse=True))+'</select>',papers)
 papers=re.sub(r'(<small aria-live="polite" id="total">).*?</small>',lambda m:m[1]+str(len(articles))+' works</small>',papers)
 papers=re.sub(r'2015 to \d{4}',f'2015 to {max(years)}',papers)
-papers=re.sub(r'Compiled from ORCID.*? · Includes',f'ORCID, Europe PMC and OpenAlex · {today} · Includes',papers)
+papers=re.sub(r'(?:Compiled from ORCID|ORCID, Europe PMC and OpenAlex).*? · Includes',f'ORCID, Europe PMC and OpenAlex · {today} · Includes',papers)
 Path('publications.html').write_text(papers)
 Path('research.js').write_text('const research='+json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\n')

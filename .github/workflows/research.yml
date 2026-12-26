@@ -33,7 +33,8 @@ jobs:
             git push
           fi
           mkdir _site
-          cp *.html research.js _site/
+          cp *.html research.js site.css site.js _site/
+          cp -R photos _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

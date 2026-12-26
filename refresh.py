@@ -106,6 +106,18 @@ for row in events:
 weeks=[(stamp-datetime.timedelta(days=stamp.weekday()+7*i)).isoformat() for i in reversed(range(26))]
 out=dict(weekly=[[w,weekly[w]] for w in weeks],world=countries.most_common(),week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
 print({k:v for k,v in out.items() if isinstance(v,(str,int))},len(refs),len(shared),sum(nums))
+# Include full author names for search independently of the abbreviated byline.
+author_index={doi(w):' | '.join(dict.fromkeys(
+ a['author']['display_name'] for a in w.get('authorships',[])
+ if (a.get('author') or {}).get('display_name'))) for w in works.values() if doi(w)}
+def searchable(article):
+ names=author_index.get(identity(article))
+ if not names:return article
+ field=' data-openalex="'+esc(names)+'"'
+ if ' data-openalex="' in article:
+  return re.sub(r' data-openalex="[^"]*"',lambda m:field,article,count=1)
+ return article.replace('><div class="year">',field+'><div class="year">',1)
+articles=[searchable(a) for a in articles]
 articles.sort(key=yr,reverse=True)
 papers=papers[:papers.index('<article class="paper"')]+'\n'.join(articles)+papers[papers.rindex('</article>')+10:]
 papers=re.sub(r'(<select aria-label="Year">).*?</select>',lambda m:m[1]+'<option value="">All years</option>'+''.join(f'<option>{y}</option>' for y in sorted(years,reverse=True))+'</select>',papers)

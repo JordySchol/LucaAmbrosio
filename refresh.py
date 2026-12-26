@@ -42,6 +42,7 @@ for group in groups:
  if not re.fullmatch(r'10\.\d{4,9}/\S+',d):d=''
  if not pm.isdigit():pm=''
  url='https://doi.org/'+d if d else 'https://pubmed.ncbi.nlm.nih.gov/'+pm+'/' if pm else 'https://orcid.org/'+oid+'#work-'+str(w['put-code'])
+ if norm(t)=='injuriesoftheperipheralnervoussystemtraumatologicandorthopaediccareofthespine':continue
  if url in urls or norm(t) in names or (pm and '/'+pm+'/' in papers):continue
  y=((w.get('publication-date') or {}).get('year') or {}).get('value','')
  if not re.fullmatch(r'\d{4}',y):continue

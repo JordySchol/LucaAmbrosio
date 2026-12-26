@@ -103,3 +103,34 @@ body article.paper .journal{color:#af411e}
  #resume~section .cards>*{padding:6px 10px}
  #resume~section p{font-size:9pt;margin:3px 0}
 }
+
+footer.base>div:nth-child(2){display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+footer.base>div:nth-child(2)>a{display:inline-flex;align-items:center;min-height:38px;margin:0;white-space:nowrap}
+footer.base>div:nth-child(2)>a:last-child{border-left:1px solid #aec5bb;padding-left:18px}
+@media(prefers-reduced-motion:no-preference){
+svg[viewBox="0 0 180 108"] ellipse{transform-origin:85px 54px;animation:discWave 9s ease-in-out infinite alternate}
+svg[viewBox="0 0 180 108"] ellipse:nth-child(1){animation-delay:-0.4s}svg[viewBox="0 0 180 108"] ellipse:nth-child(2){animation-delay:-0.8s}svg[viewBox="0 0 180 108"] ellipse:nth-child(3){animation-delay:-1.2s}svg[viewBox="0 0 180 108"] ellipse:nth-child(4){animation-delay:-1.6s}svg[viewBox="0 0 180 108"] ellipse:nth-child(5){animation-delay:-2.0s}svg[viewBox="0 0 180 108"] ellipse:nth-child(6){animation-delay:-2.4s}svg[viewBox="0 0 180 108"] ellipse:nth-child(7){animation-delay:-2.8s}svg[viewBox="0 0 180 108"] ellipse:nth-child(8){animation-delay:-3.2s}svg[viewBox="0 0 180 108"] ellipse:nth-child(9){animation-delay:-3.6s}svg[viewBox="0 0 180 108"] ellipse:nth-child(10){animation-delay:-4.0s}svg[viewBox="0 0 180 108"] ellipse:nth-child(11){animation-delay:-4.4s}svg[viewBox="0 0 180 108"] ellipse:nth-child(12){animation-delay:-4.8s}svg[viewBox="0 0 180 108"] ellipse:nth-child(13){animation-delay:-5.2s}svg[viewBox="0 0 180 108"] ellipse:nth-child(14){animation-delay:-5.6s}svg[viewBox="0 0 180 108"] ellipse:nth-child(15){animation-delay:-6.0s}
+svg[viewBox="0 0 180 108"] circle{animation:sunDrift 9s ease-in-out infinite alternate}
+@keyframes discWave{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes sunDrift{to{translate:0 7px}}
+}
+
+body:has(main .pageTop,main .heading,main .pubTitle,main .hero){width:min(88%,1240px)}
+body main:has(.pageTop,.heading,.pubTitle,.hero){padding-top:clamp(28px,3.5vw,50px)}
+body main>.hero,body main>.heading,body main>.pageTop,body main>.pubTitle{margin-top:0;padding-top:0;max-width:none;text-align:left}
+body main>.hero,body main>.heading{align-items:start}
+body main>.hero .headshot,body main>.heading svg{align-self:center}
+body main>.hero>div:first-child{grid-row:1}
+body main>.hero>div:first-child>small,body main>.heading>div>small,body main>.pageTop>small,body main>.pubTitle:first-child small,body main:has(>.pubTitle)>small:first-child{display:block;margin:0;font:12px/18px monospace;letter-spacing:.07em;text-transform:uppercase}
+html body main :is(.hero,.pageTop,.heading,.pubTitle) h1{font:500 clamp(36px,6.2vw,88px)/1.06 Arial,sans-serif;letter-spacing:-.065em;margin:16px 0 24px;text-align:left}
+body main>.pubTitle{align-items:center}
+body main>.duo{margin:0 0 38px;max-width:1100px}
+@media(max-width:800px){
+html body main :is(.hero,.pageTop,.heading,.pubTitle) h1{font-size:clamp(34px,10vw,56px)}
+body main>.hero .headshot{grid-row:2}
+body main>.heading svg{max-width:25vw}
+}
+main .japan .japanText,main .japan .japanText p{width:100%;max-width:none}
+@media(max-width:540px){
+body main>.hero>div:first-child>small,body main>.heading>div>small,body main>.pageTop>small,body main:has(>.pubTitle)>small:first-child{min-height:36px}
+}

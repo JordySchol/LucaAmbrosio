@@ -113,3 +113,22 @@ for(const paper of publications){
 }
 apply(lang);
 })();
+// Reveal the original title without splitting translated text or changing kerning.
+(()=>{
+ const title=document.querySelector('main h1');
+ if(!title||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const box=title.getBoundingClientRect(),walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+ const frames=[{clipPath:'inset(-12% 100% -12% -8%)'}];
+ for(let node;node=walker.nextNode();){
+   const range=document.createRange();
+   for(let i=0;i<node.length;i++){
+     range.setStart(node,i);range.setEnd(node,i+1);
+     const rect=range.getBoundingClientRect();
+     if(!rect.width)continue;
+     if(rect.top>box.top+box.height*.5){title.animate([{opacity:0},{opacity:1}],350);return}
+     frames.push({clipPath:'inset(-12% '+(box.right-rect.right)+'px -12% -8%)',easing:'steps(1,end)'});
+   }
+ }
+ frames.push({clipPath:'inset(-12% -10% -12% -8%)'});
+ title.animate(frames,{duration:Math.min(650,frames.length*38)});
+})();

@@ -113,22 +113,48 @@ for(const paper of publications){
 }
 apply(lang);
 })();
-// Reveal the original title without splitting translated text or changing kerning.
+// Reveal the title with its coral punctuation as a moving cursor.
 (()=>{
- const title=document.querySelector('main h1');
+ const title=document.querySelector('main h1.pageTitle');
  if(!title||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const box=title.getBoundingClientRect(),walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
- const frames=[{clipPath:'inset(-12% 100% -12% -8%)'}];
+ const box=title.getBoundingClientRect(),walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),positions=[];
  for(let node;node=walker.nextNode();){
+   if(node.parentElement.closest('[hidden]'))continue;
    const range=document.createRange();
    for(let i=0;i<node.length;i++){
      range.setStart(node,i);range.setEnd(node,i+1);
      const rect=range.getBoundingClientRect();
      if(!rect.width)continue;
-     if(rect.top>box.top+box.height*.5){title.animate([{opacity:0},{opacity:1}],350);return}
-     frames.push({clipPath:'inset(-12% '+(box.right-rect.right)+'px -12% -8%)',easing:'steps(1,end)'});
+     if(positions.length&&Math.abs(rect.top-positions[0].top)>rect.height*.5)return;
+     positions.push(rect);
    }
  }
- frames.push({clipPath:'inset(-12% -10% -12% -8%)'});
- title.animate(frames,{duration:Math.min(650,frames.length*38)});
+ if(!positions.length)return;
+ const pseudo=getComputedStyle(title,'::after');
+ if(pseudo.content==='none'||pseudo.content==='normal')return;
+ const style=document.createElement('style');
+ style.textContent='.title-cursor-active::after{visibility:hidden!important}';
+ document.head.append(style);
+ const dot=document.createElement('span');
+ dot.textContent='.';dot.setAttribute('aria-hidden','true');
+ Object.assign(dot.style,{position:'absolute',pointerEvents:'none',zIndex:'2',font:getComputedStyle(title).font,color:pseudo.color,letterSpacing:getComputedStyle(title).letterSpacing,lineHeight:getComputedStyle(title).lineHeight});
+ document.body.append(dot);
+ const start=positions[0].left,top=box.top+window.scrollY;
+ const ends=[start,...positions.map(r=>r.right)];
+ const duration=Math.min(480,Math.max(220,positions.length*28));
+ title.classList.add('title-cursor-active');
+ let begin;
+ function frame(now){
+   if(begin===undefined)begin=now;
+   const progress=Math.min(1,(now-begin)/duration);
+   const index=Math.min(ends.length-1,Math.floor(progress*ends.length));
+   const x=ends[index];
+   title.style.clipPath='inset(-15% '+Math.max(0,box.right-x)+'px -15% -10%)';
+   dot.style.left=(x+window.scrollX)+'px';dot.style.top=top+'px';
+   if(progress<1)requestAnimationFrame(frame);
+   else{title.style.removeProperty('clip-path');title.classList.remove('title-cursor-active');dot.remove();style.remove()}
+ }
+ title.style.clipPath='inset(-15% '+(box.right-start)+'px -15% -10%)';
+ dot.style.left=(start+window.scrollX)+'px';dot.style.top=top+'px';
+ requestAnimationFrame(frame);
 })();

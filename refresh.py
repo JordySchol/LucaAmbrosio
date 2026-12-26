@@ -121,6 +121,7 @@ for wid,w in works.items():
  for a in w.get('authorships',[]):
   person=a['author'];name=person.get('display_name') or '';key=person.get('id')
   if not key or not name or is_luca(person) or 'deleted' in name.lower():continue
+  if re.search(r'\b(group|consortium|forum|committee|investigators|collaborators|society|working party|network|study team)\b',name,re.I):continue
   co_names[key]=name
   collabs[key].add(wid)
   for iso in set(a.get("countries") or []):

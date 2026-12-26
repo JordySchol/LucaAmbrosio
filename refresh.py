@@ -20,7 +20,7 @@ def query(k,fil,fields,size=200):
  return out
 oid='0000-0003-2424-1274'
 groups=get('orc','https://pub.orcid.org/v3.0/'+oid+'/works')['group']
-fields='id,doi,title,referenced_works,cited_by_count,authorships,locations'
+fields='id,doi,title,referenced_works,cited_by_count,authorships,locations,ids,publication_year'
 luca=query('oa','author.orcid:'+oid,fields)
 jordy=query('joa','author.orcid:0000-0001-5489-2591','id,doi,title,authorships,referenced_works,publication_date')
 def doi(x):return (x.get('doi') or '').lower()
@@ -63,6 +63,24 @@ missing=sorted(x[16:] for x in urls if x.startswith('https://doi.org/') and x no
 if missing:
  for x in query('extra','doi:'+'|'.join(missing),fields):
   if doi(x) in urls:works[x['id']]=x
+# Reconcile non-DOI bibliography entries against the author's OpenAlex profile.
+def article_title(a):
+ return html.unescape(re.search(r'<h2><a [^>]+>(.*?)</a>',a)[1])
+matched_ids=set()
+unmatched=[]
+for a in articles:
+ url=identity(a)
+ candidates=[w for w in works.values() if doi(w)==url]
+ if not candidates:
+  pm=re.search(r'pubmed\\.ncbi\\.nlm\\.nih\\.gov/(\\d+)',url)
+  candidates=[w for w in luca if pm and str((w.get('ids') or {}).get('pmid','')).rstrip('/').split('/')[-1]==pm[1]]
+ if not candidates:
+  candidates=[w for w in luca if norm(title(w))==norm(article_title(a)) and abs((w.get('publication_year') or yr(a))-yr(a))<=1]
+ if len(candidates)==1:
+  w=candidates[0];works[w['id']]=w;matched_ids.add(w['id'])
+ else:unmatched.append({'title':article_title(a),'url':url,'candidates':[w['id'] for w in candidates]})
+profile_only=[{'title':title(w),'doi':doi(w),'id':w['id'],'year':w.get('publication_year'),'citations':w['cited_by_count']} for w in luca if w['id'] not in works]
+Path('bibliography-audit.json').write_text(json.dumps({'date':today,'bibliography_count':len(articles),'matched_works':len(works),'unmatched':unmatched,'openalex_profile_only':profile_only,'openalex_profile_count':len(luca),'openalex_profile_citations':sum(w['cited_by_count'] for w in luca)},ensure_ascii=False,indent=2))
 js={x['id']:x for x in jordy if any('schol' in (a['author'].get('display_name') or '').lower() for a in x['authorships'])}
 if len(groups)<70 or len(works)<100 or len(js)<40:raise ValueError('Unexpected source coverage')
 citing={}

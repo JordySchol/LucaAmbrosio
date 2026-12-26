@@ -85,6 +85,21 @@ header nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}header nav a
 .weeks button:last-child,.weeks button:is(:hover,:focus){background:#cb5e42}.weeks span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:12px/1.7 monospace;color:#164939}
 @media(max-width:650px){.totals{columns:1}.weeks span{display:none}}
 @media(prefers-reduced-motion:no-preference){.in .weeks button{animation:weeklyGrow .7s ease-out;transform-origin:bottom}@keyframes weeklyGrow{from{transform:scaleY(.05)}}}
+section.metrics{grid-template-columns:repeat(4,1fr)}
+section.metrics small{display:flex;align-items:center;min-height:38px;line-height:1.3}
+section.metrics b{font-size:clamp(36px,5vw,74px)}
+#publicationProfile .stage>svg{width:100%;display:block;max-height:420px}
+.stage path{fill:#e0e8e2;stroke:#fff;stroke-width:.7}.stage path[style]:hover{fill:#bc5733!important}
+#publicationProfile output{display:block;font-size:15px;margin:16px 0;text-align:center;line-height:1.6}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.pick button,.graphKey button{padding:15px;text-align:left;background:#e8f0ea;border:none;border-radius:14px;color:#123e38;cursor:pointer;font:inherit}
+.pick b{display:block;font-size:32px}.pick button[aria-pressed=true]{background:#123e38;color:white}
+.journalBars>div{display:grid;grid-template-columns:35% 1fr 30px;align-items:center;gap:12px;font-size:15px;margin:12px 0}
+.journalBars>div>div{background:#edf3ef;border-radius:8px}.journalBars i{display:block;height:14px;border-radius:8px;background:#286457}.journalBars>div:first-child i{background:#be5333}
+.graphPair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}.graphKey button{display:flex;width:100%;justify-content:space-between;gap:10px;border-radius:0;background:none;border-bottom:1px solid #d8e2d9;font-size:15px;padding:9px}
+.graphKey button:is(:hover,:focus){background:#edf2ed}
+@media(max-width:880px){section.metrics{grid-template-columns:1fr 1fr}.graphPair{grid-template-columns:1fr}.journalBars>div{grid-template-columns:48% 1fr 22px;font-size:13px}.pick{gap:5px}.pick button{padding:10px 6px;font-size:12px;overflow-wrap:anywhere}.pick b{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.journalBars i{animation:weeklyGrow .5s;transform-origin:bottom}.graphPair svg{animation:reveal .4s}}
 </style><style>
 @media(min-width:1024px){
  main .pubTitle{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:26px 0 38px}
@@ -95,7 +110,7 @@ header nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}header nav a
 </style><link rel="stylesheet" href="site.css?v=29"><header class="mast"><a href="./" class="monogram" aria-label="Luca Ambrosio home">L<span class="expand">uca&nbsp;</span>A<span class="expand">mbrosio</span><span>.</span></a><div class="locale" role="group" aria-label="Language / Lingua"><button lang="en" data-code="EN" aria-pressed="true">English</button><button lang="it" data-code="IT" aria-pressed="false">Italiano</button></div><button type="button" aria-expanded="false" aria-controls="mainNav" id="menuBtn">Menu ☰</button><nav aria-label="Main" id="mainNav"><a href="about.html">About</a><a href="clinical.html">Clinical</a><a href="research.html">Research</a><a aria-current="location" href="publications.html">Publications</a><a href="contact.html">Contact</a></nav></header>
 <main><small id="stamp">Luca Ambrosio / Research</small><div class="pubTitle"><h1>Statistics</h1><div class="pubtabs"><a href="publications.html">Publication list</a><a aria-current="page" href="statistics.html">Citation statistics</a></div></div><div id="dash">Loading research data…</div></main>
 <footer class="base"><div><a href="./">Luca Ambrosio, MD</a><small>Orthopaedic surgery · Rome, Italy</small></div><div><a href="https://www.policlinicocampusbiomedico.it/medici-e-specialisti/dott-luca-ambrosio">Hospital ↗</a><a href="https://orcid.org/0000-0003-2424-1274">ORCID ↗</a><a href="contact.html">Contact</a><a href="#top">↑ Top</a></div><div class="creditline"><span>© 2026 Luca Ambrosio</span><span><span>Website by</span> <a class="jordy" href="https://jordyschol.com/">Jordy Schol</a></span></div></footer><script>(()=>{const b=document.getElementById('menuBtn');const toggle=v=>{b.setAttribute('aria-expanded',v);b.textContent=v?'Close ×':'Menu ☰'};b.onclick=()=>toggle(b.getAttribute('aria-expanded')!=='true');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){toggle(false);b.focus()}})})()</script>
-<script src="research.js?v=2"></script><script>
+<script src="research.js?v=4"></script><script>
 const d=research,fmt=n=>n.toLocaleString('en-US'),sum=a=>a.reduce((s,v)=>s+v,0),c=d.counts,n=c.length,total=sum(c),pct=x=>(100*x/total).toFixed(1)+'%',top5=sum(c.slice(0,5)),top10=sum(c.slice(0,10)),joint=sum(d.shared.map(x=>x[2]));
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const link=(t,u)=>/^https:\/\/(doi.org|openalex.org)\//.test(u)?'<a href="'+safe(u)+'">'+safe(t)+'</a>':safe(t);
@@ -110,14 +125,14 @@ const h=c.filter((v,i)=>v>i).length,back=d.reverse||[],solo=back.filter(r=>!r[3]
 const returned=arr=>arr.map(([dt,t,u,joint,hits])=>'<div class="row"><small>'+safe(dt)+'<br>'+hits.length+' cited</small><div>'+link(t,u)+hits.map(([k,v])=>link(k,v)).join('')+'</div></div>').join('');
 document.querySelector('#stamp').textContent='Luca Ambrosio / Updated '+d.date;
 document.querySelector('#dash').innerHTML=`
-<section class="metrics"><div><small>Works</small><b>${d.n}</b></div><div><small>Citations</small><b>${fmt(total)}</b></div><div><small>h-index</small><b>${c.filter((v,i)=>v>i).length}</b></div></section>
-<div class="grid"><section class="panel period"><div><h3>New citations this week</h3><small>Since Monday · ${d.monday}</small></div><b class="large">${d.week}</b></section><section class="panel period"><div><h3>New citations this month</h3><small>Since ${d.date.slice(0,7)}-01</small></div><b class="large">${d.month}</b></section></div>
+<section class="metrics"><div><small>Works</small><b>${d.n}</b></div><div><small>Citations</small><b>${fmt(total)}</b></div>${d.profile?'<div><small id="noSelf"></small><b>'+fmt(total-d.profile.selfrefs)+'</b></div>':''}<div><small>h-index</small><b>${c.filter((v,i)=>v>i).length}</b></div></section>
+<p id="countNote" class="note"></p><div class="grid"><section class="panel period"><div><h3>New citations this week</h3><small>Since Monday · ${d.monday}</small></div><b class="large">${d.week}</b></section><section class="panel period"><div><h3>New citations this month</h3><small>Since ${d.date.slice(0,7)}-01</small></div><b class="large">${d.month}</b></section></div>
 <p class="note">Each reference counts once per citing and cited paper pair. Dates follow the citing paper’s publication date through ${d.date} (UTC). Indexing delays can change these totals.</p>
 <p class="note">Daily ORCID updates supplement the curated archive. Citation metrics use ${n} DOI matches in <a href="https://openalex.org/A5001169392"><u>OpenAlex</u></a>. Counts differ from Dimensions and the earlier Europe PMC snapshot.</p>
 <div id="trend"></div><div class="grid"><section class="panel"><small>Output</small><h2>Works by year</h2><div class="chart">${bars}</div></section>
 <section class="panel"><small>Distribution</small><h2>Citation concentration</h2><b class="large">${pct(top10)}</b>of citations come from the ten most cited works.
 <div class="split">${blocks}</div><p>Top five · ${pct(top5)} &nbsp; / &nbsp; Next five · ${pct(top10-top5)} &nbsp; / &nbsp; Rest · ${pct(total-top10)}</p></section></div>
-<section class="panel"><small>OpenAlex</small><h2>Publication impact</h2><div class="trio">${number((total/n).toFixed(1),'mean citations per work')}${number((c[Math.floor(n/2)]+c[Math.floor((n-1)/2)])/2,'median citations')}${number(c.filter(v=>v>=10).length,'works with 10+ citations')}</div><h3>Most cited works</h3>${ranks(d.top)}</section>
+<section class="panel" hidden id="publicationProfile"></section><section class="panel"><small>OpenAlex</small><h2>Publication impact</h2><div class="trio">${number((total/n).toFixed(1),'mean citations per work')}${number((c[Math.floor(n/2)]+c[Math.floor((n-1)/2)])/2,'median citations')}${number(c.filter(v=>v>=10).length,'works with 10+ citations')}</div><h3>Most cited works</h3>${ranks(d.top)}</section>
 <section class="panel"><small>Citation network</small><h2>Who cites Luca?</h2><p>${fmt(d.authors)} author profiles across ${fmt(d.network)} citing works. Affiliations span ${d.regions} countries and regions.</p>
 <div id="atlas"></div><div class="trio"><div><h3>Authors</h3>${lines(d.people)}</div><div><h3>Countries and regions</h3>${lines(d.countries.slice(0,6).map(([k,v])=>[region.of(k),v]))}</div><div><h3>Institutions</h3>${lines(d.institutions)}</div></div>
 <p class="note">Each citing work counts once per author, institution or region. Includes self-citations. ${fmt(d.geo)} works have affiliation locations.</p></section>
@@ -163,6 +178,68 @@ function drawStats(){
 }
 drawStats();
 new MutationObserver(drawStats).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+let activeView=0;
+function overview(){
+ const stats=d.profile,root=document.querySelector('#publicationProfile');
+ if(!stats)return;
+ root.hidden=false;
+ const it=document.documentElement.lang==='it',L=(a,b)=>it?b:a;
+ const el=(tag,parent,txt,cl)=>{const a=document.createElement(tag);if(txt!=null)a.textContent=txt;if(cl)a.className=cl;parent.append(a);return a};
+ document.querySelector('#noSelf').textContent=L('Excluding self-citations','Senza autocitazioni');
+ document.querySelector('#countNote').textContent=L('Excludes '+stats.selfrefs+' references from papers co-authored by Luca, as identified in OpenAlex.','Sono escluse '+stats.selfrefs+' citazioni da lavori firmati anche da Luca, identificati in OpenAlex.');
+ root.replaceChildren();
+ const titles=[L('Co-author countries','Paesi dei coautori'),L('Journals','Riviste'),L('External co-authors','Coautori esterni')];
+ el('small',root,L('Publication profile','Profilo delle pubblicazioni'));
+ el('h2',root,titles[activeView]);
+ const stage=el('div',root,null,'stage');
+ const hint=el('p',root,'','note');
+ const buttons=el('div',root,null,'pick');
+ [stats.geo.length,stats.journals.length,stats.external].forEach((n,i)=>{
+ const button=el('button',buttons);button.setAttribute('aria-pressed',i===activeView?'true':'false');
+ el('b',button,n);el('span',button,titles[i]);button.onclick=()=>{activeView=i;overview();root.querySelectorAll('.pick button')[i].focus({preventScroll:true})}
+ });
+ if(activeView===0){
+ const svg=document.querySelector('#atlas svg').cloneNode(true),names=new Intl.DisplayNames([it?'it':'en'],{type:'region'}),geo=new Map(stats.geo);
+ stage.append(svg);const output=el('output',stage);
+ const display=k=>{output.textContent=names.of(k)+' · '+geo.get(k)};
+ for(const path of svg.querySelectorAll('path')){
+ path.removeAttribute('style'); const key=path.dataset.code,v=geo.get(key);
+ if(!v)continue;
+ path.style.fill='hsl(168 46% '+(89-69*Math.log1p(v)/Math.log1p(stats.geo[0][1]))+'%)';
+ path.onpointerenter=path.onclick=()=>display(key)
+ }
+ if(stats.geo.length)display(stats.geo[0][0]);
+ const list=el('details',stage);el('summary',list,L('All countries and regions','Tutti i Paesi e le regioni'));
+ const rows=el('div',list,null,'totals');
+ for(const [k,v] of stats.geo)el('div',rows,names.of(k)+' · '+v);
+ hint.textContent=L('Each co-author counts once per paper and affiliation country. Darker shading indicates more contributions.','Ogni coautore conta una volta per articolo e Paese di affiliazione. I toni più scuri indicano più contributi.');
+ }else if(activeView===1){
+ const list=el('div',stage,null,'journalBars');
+ for(const [name,n] of stats.journals.slice(0,10)){
+ const row=el('div',list);el('span',row,name);const track=el('div',row);
+ el('i',track).style.width=100*n/stats.journals[0][1]+'%';el('b',row,n)
+ }
+ hint.textContent=L('Ten most frequent journals by number of publications. Book chapters are excluded.','Le dieci riviste con più pubblicazioni. Sono esclusi i capitoli di libri.');
+ }else{
+ stage.classList.add('graphPair');
+ const ns='http://www.w3.org/2000/svg',shape=(tag,parent,attrs)=>{const n=document.createElementNS(ns,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.append(n);return n};
+ const svg=shape('svg',stage,{viewBox:'0 0 420 420',role:'img','aria-label':titles[2]}),key=el('div',stage,null,'graphKey');
+ const coords=stats.nodes.map((_,i)=>{const t=i*Math.PI*2/stats.nodes.length-Math.PI/2;return [210+166*Math.cos(t),210+166*Math.sin(t)]});
+ const lines=stats.edges.map(([i,j,v])=>{const [x1,y1]=coords[i],[x2,y2]=coords[j];const l=shape('line',svg,{x1,y1,x2,y2,stroke:'#317869','stroke-width':Math.sqrt(v)*1.8,opacity:.35});shape('title',l,{}).textContent=stats.nodes[i][0]+' × '+stats.nodes[j][0]+' · '+v;return l});
+ const info=el('output',root);
+ const select=i=>{lines.forEach((line,k)=>{const [a,b]=stats.edges[k];line.style.opacity=i===a||i===b?'1':'.09'});const links=stats.edges.filter(([a,b])=>a===i||b===i).map(([a,b,v])=>stats.nodes[a===i?b:a][0]+' ('+v+')');info.textContent=stats.nodes[i][0]+' · '+L('Shared papers with ','Pubblicazioni in comune con ')+(links.join(', ')||L('none of the other nine','nessuno degli altri nove'))};
+ stats.nodes.forEach(([name,n],i)=>{
+ const [x,y]=coords[i],g=shape('g',svg,{cursor:'pointer'});
+ shape('circle',g,{cx:x,cy:y,r:13+17*Math.sqrt(n/stats.nodes[0][1]),fill:i===0?'#ad4527':'#165046'});
+ shape('text',g,{x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':16}).textContent=i+1;
+ const b=el('button',key);el('span',b,(i+1)+'. '+name);el('b',b,n);g.onclick=b.onclick=b.onfocus=()=>select(i)
+ });
+ hint.textContent=L('Top ten by papers with Luca. Larger circles mean more papers. Thicker lines indicate more shared papers between two co-authors. Select a name for counts. Authors with any recorded Campus Bio-Medico affiliation and '+stats.unknown+' without affiliations are excluded.','Primi dieci per pubblicazioni con Luca. La dimensione dei cerchi indica il numero di lavori, lo spessore delle linee i lavori in comune. Seleziona un nome per i dettagli. Esclusi gli autori con affiliazione al Campus Bio-Medico e '+stats.unknown+' senza affiliazione.');
+ }
+}
+overview();
+new MutationObserver(overview).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
 const goal=document.querySelector('#goal');
 function gaps(){
  const target=Number(goal.value), eligible=d.impact.filter(r=>r[2]>=target).length, shortlist=d.impact.slice(eligible,target), need=sum(shortlist.map(r=>target-r[2])), candidates=d.impact.filter(r=>r[2]<target&&r[2]>=shortlist.at(-1)[2]);

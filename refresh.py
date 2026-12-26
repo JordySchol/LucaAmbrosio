@@ -104,7 +104,38 @@ for row in events:
  day=datetime.date.fromisoformat(row[0])
  weekly[(day-datetime.timedelta(days=day.weekday())).isoformat()]+=1
 weeks=[(stamp-datetime.timedelta(days=stamp.weekday()+7*i)).isoformat() for i in reversed(range(26))]
-out=dict(weekly=[[w,weekly[w]] for w in weeks],world=countries.most_common(),week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
+# Count identified references from papers that include Luca once per citing/cited pair.
+from itertools import combinations
+def is_luca(person):
+ return (person.get('orcid') or '').endswith(oid) or (person.get('id') or '').endswith('/A5001169392') or norm(person.get('display_name') or '')=='lucaambrosio'
+selfrefs=sum(len(set(w['referenced_works']) & works.keys()) for wid,w in citing.items()
+ if wid in works or any(is_luca(a['author']) for a in w['authorships']))
+journals=Counter()
+for item in articles:
+ match=re.search(r'<p class="journal">(.*?)</p>',item)
+ if match and match[1] and 'book chapter' not in item.lower():
+  journals[html.unescape(match[1])]+=1
+co_names={};locations=Counter();collabs=defaultdict(set);campus=set();known=set()
+seen_affiliations=set()
+for wid,w in works.items():
+ for a in w.get('authorships',[]):
+  person=a['author'];name=person.get('display_name') or '';key=person.get('id')
+  if not key or not name or is_luca(person) or 'deleted' in name.lower():continue
+  co_names[key]=name
+  collabs[key].add(wid)
+  for iso in set(a.get("countries") or []):
+   if (wid,key,iso) not in seen_affiliations:locations[iso]+=1
+   seen_affiliations.add((wid,key,iso))
+  orgs=[org.get('display_name') or '' for org in a.get('institutions',[])]
+  orgs.extend(a.get('raw_affiliation_strings') or [])
+  if any(orgs):known.add(key)
+  if any(re.search('campusbiomedic|ucbm|policlinicobiomedic',norm(o)) for o in orgs):campus.add(key)
+top_external=sorted(known-campus,key=lambda k:(-len(collabs[k]),co_names[k]))[:10]
+co_graph=[[co_names[k],len(collabs[k])] for k in top_external]
+edges=[[i,j,len(collabs[x]&collabs[y])] for (i,x),(j,y) in combinations(enumerate(top_external),2) if collabs[x]&collabs[y]]
+profile=dict(geo=locations.most_common(),journals=journals.most_common(),nodes=co_graph,edges=edges,external=len(known-campus),unknown=len(set(collabs)-known),selfrefs=selfrefs)
+
+out=dict(profile=profile,weekly=[[w,weekly[w]] for w in weeks],world=countries.most_common(),week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
 print({k:v for k,v in out.items() if isinstance(v,(str,int))},len(refs),len(shared),sum(nums))
 # Include full author names for search independently of the abbreviated byline.
 author_index={doi(w):' | '.join(dict.fromkeys(

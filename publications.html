@@ -59,6 +59,17 @@ body article.paper .journal{font-style:normal;font-weight:700;color:#af411e}
 .paper .summaryBox{margin-top:12px;padding:18px;background:#ebf0ea;border-radius:12px;line-height:1.65;white-space:pre-line}
 .summaryBox a{text-decoration:underline}
 </style><style>
+dialog.shareSheet .networks{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.shareSheet .networks :is(a,button){display:grid;grid-template-columns:24px 1fr;align-items:center;justify-items:start;gap:10px;text-align:left;padding:12px 16px;min-height:48px;font:500 15px/1.25 Arial,sans-serif}
+dialog.shareSheet .networks .symbol{justify-items:start}
+dialog.shareSheet .networks button:before{content:'';width:21px;height:21px;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+dialog.shareSheet .networks button:first-of-type{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 4 15H5'/%3E%3C/svg%3E")}
+dialog.shareSheet .networks button+button{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='4' cy='12' r='2.2'/%3E%3Ccircle cx='12' cy='12' r='2.2'/%3E%3Ccircle cx='20' cy='12' r='2.2'/%3E%3C/svg%3E")}
+dialog.shareSheet .networks :focus-visible{outline:2px solid #ae4424;outline-offset:1px}
+dialog.shareSheet .networks input{min-width:0;width:100%}
+@media(max-width:460px){dialog.shareSheet{padding:16px}dialog.shareSheet .networks :is(a,button){grid-template-columns:21px 1fr;gap:6px;padding:10px 8px;font-size:14px}}
+@media(max-width:350px){dialog.shareSheet .networks{grid-template-columns:1fr}}
+</style><style>
 @media(min-width:1024px){
  main .pubTitle{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:26px 0 38px}
  main .pubTitle h1{margin:0;font-size:clamp(72px,8.3vw,124px)}

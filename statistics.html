@@ -167,11 +167,12 @@ function drawStats(){
  for(const [code,v] of nations){const row=document.createElement('div');row.textContent=names.of(code)+' · '+v;map.querySelector('.totals').append(row)}
  if(!d.weekly)return;
  const chart=document.querySelector('#trend'),max=Math.max(1,...d.weekly.map(x=>x[1]));
+ const step=Math.max(1,Math.ceil(max/4/5)*5), ceiling=step*4;
  chart.className='panel';
- chart.innerHTML='<h2>'+L('Citations per week','Citazioni settimanali')+'</h2><p>'+L('Last 26 weeks by publication date. The current week is still in progress.','Ultime 26 settimane per data di pubblicazione. La settimana corrente è parziale.')+'</p><output></output><div class="weeks"></div><div class="ends"><span>'+d.weekly[0][0]+'</span><span>'+d.monday+'</span></div>';
+ chart.innerHTML='<h2>'+L('Citations per week','Citazioni settimanali')+'</h2><p>'+L('Citations from works published in each of the last 26 weeks. The orange bar represents the incomplete current week.','Citazioni da lavori pubblicati in ciascuna delle ultime 26 settimane. La barra arancione indica la settimana corrente, ancora incompleta.')+'</p><output></output><div class="weekly-axis-title">'+L('Number of citations','Numero di citazioni')+'</div><div class="weekly-plot"><div class="weekly-ticks" aria-hidden="true">'+[4,3,2,1,0].map(n=>'<span>'+n*step+'</span>').join('')+'</div><div class="weeks"></div></div><div class="ends weekly-ends"><span>'+d.weekly[0][0]+'</span><span>'+d.monday+'</span></div>';
  for(const [date,v] of d.weekly){
   const b=document.createElement('button'),label=L('Week of ','Settimana del ')+date+' · '+v;
-  b.setAttribute('aria-label',label);b.innerHTML='<span>'+v+'</span>';b.style.height=(v/max*82)+'%';
+  b.setAttribute('aria-label',label);b.innerHTML='<span>'+v+'</span>';b.style.height=(v/ceiling*100)+'%';
   b.onfocus=b.onclick=b.onpointerenter=()=>chart.querySelector('output').textContent=label;
   chart.querySelector('.weeks').append(b);b.onfocus();
  }

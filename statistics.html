@@ -231,8 +231,8 @@ function overview(){
  stats.nodes.forEach(([name,n],i)=>{
  const [x,y]=coords[i],g=shape('g',svg,{cursor:'pointer'});
  shape('circle',g,{cx:x,cy:y,r:13+17*Math.sqrt(n/stats.nodes[0][1]),fill:i===0?'#ad4527':'#165046'});
- shape('text',g,{x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':16}).textContent=i+1;
- const b=el('button',key);el('span',b,(i+1)+'. '+name);el('b',b,n);g.onclick=b.onclick=b.onfocus=()=>select(i)
+ shape('text',g,{x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':16}).textContent=name.trim().split(/\s+/).map(part=>part.charAt(0).toUpperCase()).join('');
+ const b=el('button',key);el('span',b,name);el('b',b,n);g.onclick=b.onclick=b.onfocus=()=>select(i)
  });
  hint.textContent=L('Top ten by papers with Luca. Larger circles mean more papers. Thicker lines indicate more shared papers between two co-authors. Select a name for counts. Authors with any recorded Campus Bio-Medico affiliation and '+stats.unknown+' without affiliations are excluded.','Primi dieci per pubblicazioni con Luca. La dimensione dei cerchi indica il numero di lavori, lo spessore delle linee i lavori in comune. Seleziona un nome per i dettagli. Esclusi gli autori con affiliazione al Campus Bio-Medico e '+stats.unknown+' senza affiliazione.');
  }

@@ -173,10 +173,10 @@ function showSky(){
  })
 }
 clocks.forEach(b=>b.onclick=()=>{clocks.forEach(other=>other.setAttribute('aria-pressed',String(b===other)));showSky()});showSky();setInterval(showSky,15000)
-</script><script src="site.js?v=31"></script><script>
+</script><script src="site.js?v=31"></script><style>.fieldPortrait img{transition:opacity 3s ease-in-out}.fieldPortrait img.portrait-next{opacity:0;z-index:-2}.fieldPortrait img.portrait-current{z-index:-3}.fieldPortrait img.portrait-next.is-visible{opacity:1}@media(prefers-reduced-motion:reduce){.fieldPortrait img{transition:none}}</style><script>
 (()=>{const frame=document.querySelector('.fieldPortrait');if(!frame||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const photos=[['photos/poster.webp',''],['photos/originals/portraits/luca-white-coat.jpg','center 35%'],['photos/originals/portraits/luca-conference.jpg','center 35%'],['photos/originals/portraits/luca-clinical-badge.jpg','center 35%']];
+const photos=[['photos/poster.webp',''],['photos/originals/portraits/luca-conference.jpg','center 35%']];
 const current=frame.querySelector('.portrait-current'),next=frame.querySelector('.portrait-next');let i=0,busy=false;
-setInterval(()=>{if(document.hidden||busy)return;busy=true;const j=(i+1)%photos.length;next.onload=()=>{next.classList.add('is-visible');setTimeout(()=>{current.src=photos[j][0];current.style.objectPosition=photos[j][1];next.classList.remove('is-visible');i=j;busy=false},1300)};next.onerror=()=>{i=j;busy=false};next.style.objectPosition=photos[j][1];next.src=photos[j][0]},6500);
+setInterval(()=>{if(document.hidden||busy)return;busy=true;const j=(i+1)%photos.length;next.onload=()=>{next.classList.add('is-visible');setTimeout(()=>{current.src=photos[j][0];current.style.objectPosition=photos[j][1];next.classList.remove('is-visible');i=j;busy=false},3100)};next.onerror=()=>{i=j;busy=false};next.style.objectPosition=photos[j][1];next.src=photos[j][0]},15000);
 })();
 </script></html>

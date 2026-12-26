@@ -54,6 +54,7 @@ for group in groups:
  link='DOI' if d else 'PubMed' if pm else 'ORCID'
  j=j.split(' : ')[0]
  pdf=next((l['pdf_url'] for l in bydoi.get(url,{}).get('locations',[]) if (l.get('pdf_url') or '').startswith('https://')), '')
+ if w.get('type')=='book-chapter':label+=' / Book chapter'
  urlsafe=esc(url)
  articles.insert(0,f'<article class="paper" data-c="{cat}" data-y="{y}" data-id="{urlsafe}" data-pdf="{esc(pdf)}"><div class="year">{y}</div><div><small>{label}</small><h2><a href="{urlsafe}">{esc(t)}</a></h2><p>{authors}</p><p class="journal">{esc(j)}</p></div><div class="links"><a href="{urlsafe}">{link} ↗</a>{badges}</div></article>')
  urls.add(url);names.add(norm(t))
@@ -98,7 +99,12 @@ for key,x in js.items():
  hits=sorted(set(x['referenced_works'])&works.keys(),key=count,reverse=True)
  if hits:reverse.append([x.get('publication_date') or '',*label(x),key in shared,[label(works[w]) for w in hits]])
 reverse.sort(reverse=True)
-out=dict(week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
+weekly=Counter()
+for row in events:
+ day=datetime.date.fromisoformat(row[0])
+ weekly[(day-datetime.timedelta(days=day.weekday())).isoformat()]+=1
+weeks=[(stamp-datetime.timedelta(days=stamp.weekday()+7*i)).isoformat() for i in reversed(range(26))]
+out=dict(weekly=[[w,weekly[w]] for w in weeks],world=countries.most_common(),week=sum(r[0]>=monday for r in events),month=sum(r[0]>=today[:7]+'-01' for r in events),monday=monday,reverse=reverse,jordyWorks=len(js),impact=[[*label(works[k]),count(k)] for k in ranking],date=today,n=len(articles),years=sorted(years.items()),counts=nums,top=[[*label(works[k]),count(k)] for k in ranking[:5]],recent=events[:50],network=len(citing),geo=geo,authors=len(authors),regions=len(countries),people=[[an[k],v] for k,v in authors.most_common(6)],countries=countries.most_common(6),institutions=institutes.most_common(6),shared=[[*label(works[k]),count(k)] for k in ranking if k in shared],refs=refs,withJ=sum(len(set(works[k]['referenced_works'])&js.keys()) for k in shared))
 print({k:v for k,v in out.items() if isinstance(v,(str,int))},len(refs),len(shared),sum(nums))
 articles.sort(key=yr,reverse=True)
 papers=papers[:papers.index('<article class="paper"')]+'\n'.join(articles)+papers[papers.rindex('</article>')+10:]

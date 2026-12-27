@@ -20,13 +20,13 @@ window.lucaStories = [
     "photo": "about/japan-pagoda.webp",
     "en": [
       "A reason to return",
-      "My time in Professor Daisuke Sakai’s laboratory at Tokai University gave me collaborators who have become some of my closest friends. Working with Jordy Schol and Clara Ruiz-Fernández has made Japan a second home.",
+      "During my time in Professor Daisuke Sakai’s laboratory at Tokai University, I met colleagues who have since become some of my closest friends. Working with Jordy Schol and Clara Ruiz-Fernández has made Japan a second home.",
       "We keep asking new questions, starting new projects and, rather fortunately, seem unable to stop winning awards together."
     ],
     "it": [
       "Un motivo per tornare",
-      "Il periodo trascorso nel laboratorio del professor Daisuke Sakai all’Università Tokai mi ha fatto conoscere collaboratori diventati tra i miei amici più cari. Il lavoro con Jordy Schol e Clara Ruiz-Fernández ha reso il Giappone una seconda casa.",
-      "Continuiamo a porci nuove domande, avviare nuovi progetti e, per nostra fortuna, sembra che non riusciamo a smettere di vincere premi insieme."
+      "Durante il periodo trascorso nel laboratorio del professor Daisuke Sakai all’Università Tokai, ho conosciuto colleghi che oggi sono tra i miei amici più cari. Il lavoro con Jordy Schol e Clara Ruiz-Fernández ha reso il Giappone una seconda casa.",
+      "Continuiamo a porci nuove domande, ad avviare nuovi progetti e, per nostra fortuna, non sembriamo voler smettere di vincere premi insieme."
     ]
   },
   {

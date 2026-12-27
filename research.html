@@ -95,4 +95,4 @@ buttons.forEach((b,i)=>{
  b.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();buttons[(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}}
 });
 window.addEventListener('popstate',restore);restore();
-</script><script src="site.js?v=35"></script></body></html>
+</script><script src="site.js?v=36"></script></body></html>

@@ -33,7 +33,8 @@ footer{border:0;padding:30px 0}
 dialog{border:0;border-radius:26px;width:min(90%,465px);text-align:center;background:#f8f8f2;color:inherit;padding:38px 8px}
 dialog:before{content:"✿";display:block;color:#dc684f;font-size:40px;line-height:1;margin-bottom:16px}
 dialog::backdrop{background:#0a30285c;backdrop-filter:blur(5px)}
-h2{font:500 clamp(32px,5vw,46px)/1.04 Arial,sans-serif;letter-spacing:-.06em;margin:20px auto;max-width:340px}
+h2{font:500 clamp(32px,5vw,46px)/1.04 Arial,sans-serif;letter-spacing:-.06em;margin:20px auto}
+dialog h2{max-width:340px}
 dialog p{margin:12px auto;width:85%}i{display:block;font:italic 26px Georgia;margin:20px}
 @media(max-width:760px){.hero,.topics{display:block}.hero{padding:45px 0 0}h1{font-size:18vw;margin:22px 0}.scene{max-width:415px;margin:24px auto 0}.topics{padding:0}article{padding:25px 0}article+article{border-top:1px solid #cad6cc}header,nav{gap:14px}nav a:last-child{padding:11px 14px}a{font-size:13px}small{font-size:10px}footer{flex-wrap:wrap}}
 
@@ -141,7 +142,7 @@ document.querySelector('#dash').innerHTML=`
 <section class="panel"><small>Citation network</small><h2>Who cites my work?</h2><p>${fmt(d.authors)} author profiles across ${fmt(d.network)} citing works. Affiliations span ${d.regions} countries and regions.</p>
 <div id="atlas"></div><div class="trio"><div><h3>Authors</h3>${lines(d.people)}</div><div id="countryRanks"><h3>Countries and regions</h3>${lines(d.countries.slice(0,6).map(([k,v])=>[region.of(k),v]))}</div><div><h3>Institutions</h3>${lines(d.institutions)}</div></div>
 <p class="note">Each citing work counts once per author, institution or region. Includes self-citations. ${fmt(d.geo)} works have affiliation locations.</p></section>
-<section class="panel"><small>Latest references</small><h2>Recent citations</h2><p class="note">Sorted by publication date of the citing work. Each row links the citing paper to one work it cites.</p>${events(d.recent.slice(0,10))}<div id="extra" hidden>${events(d.recent.slice(10))}</div><button id="more" aria-controls="extra" aria-expanded="false">Show 40 more ↓</button></section><section class="panel"><small>Publication impact</small><h2>How to improve the h-index</h2>
+<section class="panel"><small>Latest references</small><h2>Recent citations</h2><p class="note">Sorted by publication date of the citing work. Each row links the citing paper to one work it cites.</p>${events(d.recent.slice(0,10))}<div id="extra" hidden>${events(d.recent.slice(10))}</div><button id="more" aria-controls="extra" aria-expanded="false">Show 40 more ↓</button></section><section class="panel"><small>Publication impact</small><h2><span data-en lang="en">How to improve the h&#8209;index</span><span data-it lang="it" hidden>Come aumentare l’indice h</span></h2>
 <label class="target">Current h-index · ${h} &nbsp; / &nbsp; Target <select id="goal">${Array.from({length:Math.min(5,n-h)},(_,i)=>'<option>'+ (h+i+1)+'</option>').join('')}</select></label>
 <div id="path" aria-live="polite"></div><p class="note">This is the smallest gap using the highest-cited papers at today’s counts. Other papers can also reach the threshold. Extra citations to works already above it do not reduce this gap.</p></section>
 <section class="panel joke"><small>Rome × Isehara / The Jordy Schol effect</small><h2>Is Jordy good for citations?</h2>

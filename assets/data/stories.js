@@ -41,5 +41,17 @@ window.lucaStories = [
       "Quando guardo questa foto del premio ISSLS 2024, ripenso al lavoro che abbiamo fatto insieme a Roma e a Isehara.",
       "I nomi su un articolo raccontano chi ci ha lavorato. Questa foto mi ricorda l’emozione di festeggiare insieme."
     ]
+  },
+  {
+    "photo": "about/conference-discussion.webp",
+    "position": "center 8%",
+    "en": ["Scientific dialogue", "A moment of scientific exchange at a conference, taking part in discussion with colleagues."],
+    "it": ["Dialogo scientifico", "Un momento di confronto scientifico a un congresso, durante una discussione con i colleghi."]
+  },
+  {
+    "photo": "about/spineweek-2023-colleagues.webp",
+    "fit": "contain",
+    "en": ["SpineWeek in Australia", "A moment shared with a colleague at SpineWeek 2023 in Australia."],
+    "it": ["SpineWeek in Australia", "Un momento condiviso con un collega a SpineWeek 2023 in Australia."]
   }
 ];

@@ -65,7 +65,7 @@ function jordyLinks(){
  }
 }
 const slides=all('.slide'),pager=q('.pager');let slide=0;
-function show(i){slide=(i+slides.length)%slides.length;slides.forEach((el,k)=>el.hidden=k!==slide);q('span',pager).textContent='0'+(slide+1)+' / 04'}
+function show(i){slide=(i+slides.length)%slides.length;slides.forEach((el,k)=>el.hidden=k!==slide);q('span',pager).textContent=String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
 if(pager){all('button',pager).forEach((b,i)=>b.onclick=()=>show(slide+(i?1:-1)));let start;const box=q('.album');box.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});box.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)show(slide+(dx>0?-1:1))},{passive:true});box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(slide+(e.key==='ArrowLeft'?-1:1))}}
 const strip=q('.locale');
 function apply(code){

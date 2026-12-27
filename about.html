@@ -223,7 +223,7 @@ pins.forEach(el=>{
 <img loading="lazy" alt="" src="assets/images/shared/lakeside-friends.webp">
 <div><div class="storyNav"><small aria-live="polite"></small><button type="button" aria-label="Previous story / Storia precedente">←</button><button type="button" aria-label="Next story / Storia successiva">→</button></div>
 <div class="storyCopy" aria-live="polite"></div></div></section>
-<script src="assets/data/stories.js"></script>
+<script src="assets/data/stories.js?v=2"></script>
 <script>
 (()=>{
  const root=document.getElementById('stories'),items=window.lucaStories,copy=root.querySelector('.storyCopy'),photo=root.querySelector('img'),html=document.documentElement;
@@ -244,6 +244,7 @@ pins.forEach(el=>{
   index=(index+step+items.length)%items.length;
   const item=items[index],it=html.lang==='it';
   photo.src='assets/images/'+item.photo;
+  photo.style.objectFit=item.fit||'cover';photo.style.objectPosition=item.position||'center 40%';photo.style.backgroundColor=item.fit==='contain'?'#e7eee6':'';
   root.querySelector('small').textContent=(it?'Storie':'Stories')+'   /   '+String(index+1).padStart(2,'0')+'   ·   '+String(items.length).padStart(2,'0');
   copy.replaceChildren(...(item[html.lang]||item.en).map((line,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=line;return e}))
  }

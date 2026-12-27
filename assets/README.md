@@ -34,6 +34,11 @@ If a future Contact or Publications section needs a photograph, create `images/c
 | [project-illustrations.webp](images/research/project-illustrations.webp) | Research project artwork (a CSS sprite, not a single project photograph) |
 | [issls-prize-2024.webp](images/shared/issls-prize-2024.webp) | Homepage award slide and About story |
 | [lakeside-friends.webp](images/shared/lakeside-friends.webp) | Homepage and About stories |
+| [luca-candid-portrait.webp](images/home/luca-candid-portrait.webp) | Alternate homepage portrait |
+| [spineweek-2023-presentation.webp](images/home/spineweek-2023-presentation.webp) | Homepage speaking carousel |
+| [issls-2024-presentation.webp](images/home/issls-2024-presentation.webp) | Homepage speaking carousel |
+| [conference-discussion.webp](images/about/conference-discussion.webp) | About scientific dialogue story |
+| [spineweek-2023-colleagues.webp](images/about/spineweek-2023-colleagues.webp) | About SpineWeek story |
 | [Society logos](images/societies/) | Homepage scientific society links |
 
 ## Naming rules
@@ -51,7 +56,7 @@ If a future Contact or Publications section needs a photograph, create `images/c
 
 **Adding a new image:** Upload to the correct folder and edit the corresponding website content. Adding a file alone does not automatically create a new carousel slide or story.
 
-- Homepage hero: edit the two-image `photos` array in [index.html](../index.html). Paths begin `assets/images/home/`.
+- Homepage hero: edit the image `photos` array in [index.html](../index.html). Paths begin `assets/images/home/`.
 - Homepage carousel: copy an existing slide in [index.html](../index.html) and update the photo, alt text, headings, copy and links in both languages. Check carousel navigation and counts.
 - About collaborator portraits: replace the appropriately named portrait file in [images/friends/](images/friends/). See that folder's README for the exact filenames.
 - About stories: copy an entry in [data/stories.js](data/stories.js), update the `photo` path (relative to `assets/images/`, e.g. `about/2026-rome-story.webp`), and supply matching `en` and `it` arrays. The first string is the heading; subsequent strings are paragraphs.
@@ -61,3 +66,5 @@ If a future Contact or Publications section needs a photograph, create `images/c
 - CV: replace the corresponding PDF in [documents/](documents/); retain English and Italian versions.
 
 After committing, wait for GitHub Pages to finish deployment and check both languages on desktop and mobile. All website images already in use were moved without changing their binary contents. Only the legacy clinical image and older CV download URLs are retained in the old `photos/` folder for compatibility; use this assets folder for new uploads.
+
+The additional original uploads are stored in `originals/portraits/` and `originals/conferences/`. The two alternate poster images overlap with existing photographs and the low-light evening selfie is archived rather than displayed. The 2024 ISSLS presentation is displayed using the new higher-resolution version, not both variants.

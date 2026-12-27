@@ -13,8 +13,9 @@ if(mast&&!q('#site-construction-notice')){
  const notice=document.createElement('aside');notice.id='site-construction-notice';notice.setAttribute('aria-label','Website status / Stato del sito');
  Object.assign(notice.style,{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',padding:'7px 10px',borderBottom:'1px solid #e1d2b9',background:'#f4ebdc',color:'#8a4b19',font:'400 12px/1.45 Arial,sans-serif',textAlign:'center'});
  const dot=document.createElement('span');dot.className='constructionDot';dot.setAttribute('aria-hidden','true');
- const en=document.createElement('span');en.dataset.en='';en.lang='en';en.hidden=it();en.textContent='This website was created as a gift from Jordy Schol and is awaiting Luca’s review and approval.';
- const italian=document.createElement('span');italian.dataset.it='';italian.lang='it';italian.hidden=!it();italian.textContent='Questo sito è un regalo di Jordy Schol ed è in attesa della revisione e dell’approvazione di Luca.';
+ const giftLink=()=>{const link=document.createElement('a');link.href='https://jordyschol.com/';link.textContent='Jordy Schol';Object.assign(link.style,{font:'inherit',color:'inherit',textDecoration:'underline',textUnderlineOffset:'2px'});return link;};
+ const en=document.createElement('span');en.dataset.en='';en.lang='en';en.hidden=it();en.append('Website under construction · Created as a gift from ',giftLink(),' and awaiting Luca’s review and approval.');
+ const italian=document.createElement('span');italian.dataset.it='';italian.lang='it';italian.hidden=!it();italian.append('Sito in costruzione · Un regalo di ',giftLink(),', in attesa della revisione e dell’approvazione di Luca.');
  notice.append(dot,en,italian);mast.after(notice);
 }
 

@@ -1,8 +1,8 @@
-// Add a story by copying an entry. Photo filenames are relative to photos/.
+// Add a story by copying an entry. Photo paths are relative to assets/images/.
 // In each language, the first line is the heading. Each following line is a paragraph.
 window.lucaStories = [
   {
-    "photo": "lakeside.webp",
+    "photo": "shared/lakeside-friends.webp",
     "en": [
       "Beyond medicine",
       "Outside the hospital and laboratory, I love travelling, discovering new places and spending time with the people who matter to me.",
@@ -17,7 +17,7 @@ window.lucaStories = [
     ]
   },
   {
-    "photo": "pagoda.webp",
+    "photo": "about/japan-pagoda.webp",
     "en": [
       "A reason to return",
       "I went to Isehara to study the spine. When I think about returning to Japan, I think first of the people I want to see again.",
@@ -30,7 +30,7 @@ window.lucaStories = [
     ]
   },
   {
-    "photo": "award.webp",
+    "photo": "shared/issls-prize-2024.webp",
     "en": [
       "The people behind the prize",
       "When I look at this photograph from the 2024 ISSLS Prize, I think about the work we did together in Rome and Isehara.",

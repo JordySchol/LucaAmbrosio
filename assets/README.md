@@ -53,7 +53,7 @@ If a future Contact or Publications section needs a photograph, create `images/c
 
 - Homepage hero: edit the two-image `photos` array in [index.html](../index.html). Paths begin `assets/images/home/`.
 - Homepage carousel: copy an existing slide in [index.html](../index.html) and update the photo, alt text, headings, copy and links in both languages. Check carousel navigation and counts.
-- About collaborator portraits: replace the appropriately named WebP file in [images/friends/](images/friends/). See that folder's README for the exact filenames.
+- About collaborator portraits: replace the appropriately named portrait file in [images/friends/](images/friends/). See that folder's README for the exact filenames.
 - About stories: copy an entry in [data/stories.js](data/stories.js), update the `photo` path (relative to `assets/images/`, e.g. `about/2026-rome-story.webp`), and supply matching `en` and `it` arrays. The first string is the heading; subsequent strings are paragraphs.
 - Clinical and About page images: use the relevant page's existing image markup and change the `src` path, alt text and dimensions where necessary.
 - Society logos: add the logo under `images/societies/` and update the matching link and image in [index.html](../index.html).

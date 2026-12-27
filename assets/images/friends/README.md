@@ -1,22 +1,24 @@
 # Collaborator portraits
 
-These portraits appear in the **Mentors, colleagues & collaborators** section of the About page. Each existing WebP file is a transparent placeholder; the website shows initials until a real photograph replaces it. No image has been retrieved or invented for anyone.
+These portraits appear in the **Mentors, colleagues & collaborators** section of the About page. Uploaded photographs appear on the matching cards. A transparent placeholder displays initials until a real photograph replaces it.
 
 ## Uploading the portraits
 
-For each person, upload a square-cropped WebP photograph using the exact filename below and replace the existing placeholder. A 400 × 400 pixel image is sufficient; the site displays it at a small size and crops it to a circle. No HTML change is required. If an incoming photo is JPG or PNG, convert it to WebP first, or update its filename reference in `about.html`.
+To replace a portrait, upload a photograph using the exact filename and matching format below. A 400 × 400 pixel image is sufficient; the site crops the photograph to a circle. No HTML change is required if the filename and format remain unchanged. If using another format, update its filename reference in `about.html`.
 
 | Person | Filename |
 | --- | --- |
-| Gianluca Vadalà | `gianluca-vadala.webp` |
-| Daisuke Sakai | `daisuke-sakai.webp` |
-| Jordy Schol | `jordy-schol.webp` |
-| Elisabetta de Rinaldis | `elisabetta-de-rinaldis.webp` |
-| Clara Ruiz-Fernández | `clara-ruiz-fernandez.webp` |
-| Akira Nomura | `akira-nomura.webp` |
-| Vincenzo Denaro | `vincenzo-denaro.webp` |
-| Rocco Papalia | `rocco-papalia.webp` |
+| Gianluca Vadalà | `gianluca-vadala.jpg` |
+| Daisuke Sakai | `daisuke-sakai.jpg` |
+| Jordy Schol | `jordy-schol.jpg` |
+| Elisabetta de Rinaldis | `elisabetta-de-rinaldis.jpg` |
+| Clara Ruiz-Fernández | `clara-ruiz-fernandez.jpg` |
+| Akira Nomura | `akira-nomura.jpg` |
+| Vincenzo Denaro | `vincenzo-denaro.jpg` |
+| Rocco Papalia | `rocco-papalia.jpg` |
 | Fabrizio Russo | `fabrizio-russo.webp` |
+
+The uploaded `Profile_Fabio.jpeg` is not linked until its intended collaborator is confirmed. Fabrizio Russo retains his initials placeholder.
 
 ## Adding a new collaborator
 

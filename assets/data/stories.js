@@ -20,38 +20,59 @@ window.lucaStories = [
     "photo": "about/japan-pagoda.webp",
     "en": [
       "A reason to return",
-      "I went to Isehara to study the spine. When I think about returning to Japan, I think first of the people I want to see again.",
-      "There is a particular joy in picking up a conversation in person after months of working together across time zones."
+      "My time in Professor Daisuke Sakai’s laboratory at Tokai University gave me collaborators who have become some of my closest friends. Working with Jordy Schol and Clara Ruiz-Fernández has made Japan a second home.",
+      "We keep asking new questions, starting new projects and, rather fortunately, seem unable to stop winning awards together."
     ],
     "it": [
       "Un motivo per tornare",
-      "Sono andato a Isehara per studiare la colonna vertebrale. Quando penso di tornare in Giappone, penso prima di tutto alle persone che vorrei rivedere.",
-      "È una gioia speciale riprendere una conversazione di persona dopo mesi di lavoro insieme a tanti fusi orari di distanza."
+      "Il periodo trascorso nel laboratorio del professor Daisuke Sakai all’Università Tokai mi ha fatto conoscere collaboratori diventati tra i miei amici più cari. Il lavoro con Jordy Schol e Clara Ruiz-Fernández ha reso il Giappone una seconda casa.",
+      "Continuiamo a porci nuove domande, avviare nuovi progetti e, per nostra fortuna, sembra che non riusciamo a smettere di vincere premi insieme."
     ]
   },
   {
     "photo": "shared/issls-prize-2024.webp",
     "en": [
       "The people behind the prize",
-      "When I look at this photograph from the 2024 ISSLS Prize, I think about the work we did together in Rome and Isehara.",
-      "The names on a paper tell you who worked on it. This photograph reminds me how it felt to celebrate with them."
+      "Our study demonstrated that extracellular vesicles derived from nucleus pulposus cells could outperform mesenchymal stromal cell-derived vesicles in slowing disc degeneration and alleviating pain in a preclinical model.",
+      "It was an important step for our research into disc regeneration. I am immensely proud of what we achieved together and genuinely happy to have shared the 2024 ISSLS Prize with friends."
     ],
     "it": [
       "Le persone dietro il premio",
-      "Quando guardo questa foto del premio ISSLS 2024, ripenso al lavoro che abbiamo fatto insieme a Roma e a Isehara.",
-      "I nomi su un articolo raccontano chi ci ha lavorato. Questa foto mi ricorda l’emozione di festeggiare insieme."
-    ]
+      "Il nostro studio ha dimostrato che le vescicole extracellulari derivate dalle cellule del nucleo polposo possono essere più efficaci di quelle derivate da cellule stromali mesenchimali nel rallentare la degenerazione discale e alleviare il dolore in un modello preclinico.",
+      "È stato un passo importante per la nostra ricerca sulla rigenerazione discale. Sono molto fiero di ciò che abbiamo ottenuto insieme e davvero felice di aver condiviso il premio ISSLS 2024 con i miei amici."
+    ],
+    "link": {
+      "href": "https://doi.org/10.1007/s00586-024-08163-3",
+      "en": "Read the prize-winning study ↗",
+      "it": "Leggi lo studio premiato ↗"
+    }
   },
   {
     "photo": "about/conference-discussion.webp",
     "position": "center 8%",
-    "en": ["Scientific dialogue", "A moment of scientific exchange at a conference, taking part in discussion with colleagues."],
-    "it": ["Dialogo scientifico", "Un momento di confronto scientifico a un congresso, durante una discussione con i colleghi."]
+    "en": [
+      "Scientific dialogue",
+      "Science requires an open mind and a critical eye. We must be willing to challenge our own assumptions as readily as those of others, and to ask difficult questions even when the answers may surprise us.",
+      "A good scientific discussion is not about proving who is right, but about getting closer to the truth."
+    ],
+    "it": [
+      "Dialogo scientifico",
+      "La scienza richiede una mente aperta e uno sguardo critico. Dobbiamo essere pronti a mettere in discussione le nostre convinzioni tanto quanto quelle degli altri e a porre domande difficili, anche quando le risposte possono sorprenderci.",
+      "Un buon confronto scientifico non serve a stabilire chi abbia ragione, ma ad avvicinarsi alla verità."
+    ]
   },
   {
     "photo": "about/spineweek-2023-colleagues.webp",
     "fit": "contain",
-    "en": ["SpineWeek in Australia", "A moment shared with a colleague at SpineWeek 2023 in Australia."],
-    "it": ["SpineWeek in Australia", "Un momento condiviso con un collega a SpineWeek 2023 in Australia."]
+    "en": [
+      "SpineWeek in Australia",
+      "At SpineWeek 2023 in Melbourne, Jordy Schol and I co-hosted a debate on cell-based versus cell-free approaches to intervertebral disc repair.",
+      "It was a rewarding opportunity to discuss the scientific merits and limitations of both strategies with the international spine research community."
+    ],
+    "it": [
+      "SpineWeek in Australia",
+      "A SpineWeek 2023 a Melbourne, Jordy Schol e io abbiamo moderato un dibattito sugli approcci cellulari e acellulari alla riparazione del disco intervertebrale.",
+      "È stata un’occasione preziosa per discutere i punti di forza e i limiti scientifici delle due strategie con la comunità internazionale di ricerca sulla colonna vertebrale."
+    ]
   }
 ];

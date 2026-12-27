@@ -159,3 +159,9 @@ body main>.hero>div:first-child>small,body main>.heading>div>small,body main>.pa
  @keyframes gridBreathing{0%,100%{transform:scale(1)}50%{transform:scale(1.065)}}
 }
 @media(prefers-reduced-motion:reduce){html body:after{animation:none;transform:none}}
+
+/* Center the expanded mobile navigation without changing desktop alignment. */
+@media (max-width:1050px){
+  html body .mast #menuBtn[aria-expanded="true"] + :is(#mainNav,#navigation){align-items:stretch;margin-inline:0;width:100%;}
+  html body .mast #menuBtn[aria-expanded="true"] + :is(#mainNav,#navigation)>a{display:block;text-align:center;box-sizing:border-box;width:100%;}
+}

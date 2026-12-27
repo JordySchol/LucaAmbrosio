@@ -24,4 +24,4 @@ For each person, upload a square-cropped WebP photograph using the exact filenam
 2. Copy an existing personCard link in `about.html` and update the name, initials, image path and verified professional link. Keep the English and Italian link labels synchronized.
 3. Verify the page after GitHub Pages deploys. Only add portraits that may be published on the website.
 
-Akira Nomura's link currently points to his website repository because his GitHub Pages URL returned 404. Replace it with the live website URL once published.
+Akira Nomura's link points to his [GitHub Pages website](https://jordyschol.github.io/AkiraNomura/).

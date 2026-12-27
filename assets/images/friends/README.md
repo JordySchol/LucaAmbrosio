@@ -16,9 +16,7 @@ To replace a portrait, upload a photograph using the exact filename and matching
 | Akira Nomura | `akira-nomura.jpg` |
 | Vincenzo Denaro | `vincenzo-denaro.jpg` |
 | Rocco Papalia | `rocco-papalia.jpg` |
-| Fabrizio Russo | `fabrizio-russo.webp` |
-
-The uploaded `Profile_Fabio.jpeg` is not linked until its intended collaborator is confirmed. Fabrizio Russo retains his initials placeholder.
+| Fabrizio Russo | `fabrizio-russo.jpg` |
 
 ## Adding a new collaborator
 

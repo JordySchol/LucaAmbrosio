@@ -10,11 +10,36 @@ const it=()=>lang==='it', tr=(en,italian)=>it()?italian:en;
 const mast=q('header.mast');
 if(mast&&!q('#site-construction-notice')){
  const notice=document.createElement('aside');notice.id='site-construction-notice';notice.setAttribute('aria-label','Website status / Stato del sito');
- Object.assign(notice.style,{display:'flex',alignItems:'center',justifyContent:'center',gap:'9px',padding:'7px 10px',borderBottom:'1px solid #d9d8c8',background:'#efeee5',color:'#52675d',font:'400 12px/1.45 Arial,sans-serif',textAlign:'center'});
- const dot=document.createElement('span');dot.setAttribute('aria-hidden','true');Object.assign(dot.style,{display:'inline-block',flex:'0 0 6px',width:'6px',height:'6px',borderRadius:'50%',background:'#c97751'});
+ Object.assign(notice.style,{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',padding:'7px 10px',borderBottom:'1px solid #e1d2b9',background:'#f4ebdc',color:'#8a4b19',font:'400 12px/1.45 Arial,sans-serif',textAlign:'center'});
+ const dot=document.createElement('span');dot.className='constructionDot';dot.setAttribute('aria-hidden','true');
  const en=document.createElement('span');en.dataset.en='';en.lang='en';en.hidden=it();en.textContent='Website under construction · Content and features are still being developed and refined.';
  const italian=document.createElement('span');italian.dataset.it='';italian.lang='it';italian.hidden=!it();italian.textContent='Sito in costruzione · I contenuti e le funzionalità sono ancora in fase di sviluppo e perfezionamento.';
  notice.append(dot,en,italian);mast.after(notice);
+}
+
+/* Use one frame per scroll/resize, keeping the dot visible as a thin top-edge
+   reading indicator once the non-sticky navigation has left the viewport. */
+if(mast){
+ let scrollFrame=0;
+ const updateScrollSun=()=>{
+   scrollFrame=0;
+   const root=document.scrollingElement||document.documentElement;
+   const max=Math.max(0,root.scrollHeight-root.clientHeight);
+   const fraction=max?Math.min(1,Math.max(0,root.scrollTop/max)):0;
+   const rect=mast.getBoundingClientRect(),offset=Math.max(0,rect.width-7)*fraction;
+   mast.style.setProperty('--la-scroll-offset',offset.toFixed(2)+'px');
+   mast.style.setProperty('--la-scroll-x',(rect.left+offset).toFixed(2)+'px');
+   mast.style.setProperty('--la-track-left',rect.left.toFixed(2)+'px');
+   mast.style.setProperty('--la-track-width',rect.width.toFixed(2)+'px');
+   mast.classList.toggle('scrollProgressDetached',rect.bottom<=0);
+ };
+ const queueScrollSun=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollSun)};
+ window.addEventListener('scroll',queueScrollSun,{passive:true});
+ window.addEventListener('resize',queueScrollSun,{passive:true});
+ window.addEventListener('pageshow',queueScrollSun);
+ window.addEventListener('load',queueScrollSun,{once:true});
+ if('ResizeObserver' in window){const ro=new ResizeObserver(queueScrollSun);ro.observe(document.body);ro.observe(mast);}
+ queueScrollSun();
 }
 
 const t=s=>dictionary[s]||s.replace(/^(\+\d+) authors$/,"$1 autori").replace('Luca Ambrosio / Updated ','Luca Ambrosio / Aggiornato il ').replace('Since Monday ·','Da lunedì ·').replace('Since ','Dal ').replace('Top five ·','Primi cinque ·').replace('Next five ·','Successivi cinque ·').replace('Rest ·','Altri ·').replace('Current h-index ·','Indice h attuale ·').replace(' / Target',' / Obiettivo').replace('Check the receipts','Verifica i riferimenti').replace('Jordy’s papers without Luca','Articoli di Jordy senza Luca').replace('Joint papers citing Luca’s work','Articoli congiunti che citano Luca').replace('Cites · ','Cita · ').replace(/(\d+) cited$/,'$1 citati').replace(' / Book chapter',' / Capitolo').replace(/^(.+) \/ Capitolo$/,(_,a)=>(dictionary[a]||a)+' / Capitolo').replace(/Each reference counts.*through ([\d-]+).*/,'Ogni coppia di pubblicazioni citante e citata conta una volta. I dati si basano sulla data di pubblicazione del lavoro citante fino al $1 (UTC) e possono cambiare per ritardi di indicizzazione.').replace(/Daily ORCID updates.*use (\d+) DOI matches in/,'L’archivio viene aggiornato ogni giorno tramite ORCID. Le metriche si basano su $1 DOI identificati in').replace('. Counts differ from Dimensions and the earlier Europe PMC snapshot.','. I conteggi differiscono da quelli di Dimensions e della precedente analisi Europe PMC.').replace(/(.*) author profiles across (.*) citing works. Affiliations span (.*) countries and regions./,'$1 profili di autori in $2 lavori citanti. Le affiliazioni coprono $3 paesi e regioni.').replace(/Each citing work counts once.*self-citations. (.*) works have affiliation locations./,'Ogni lavoro conta una volta per autore, ente o regione, incluse le autocitazioni. La sede è disponibile per $1 lavori.').replace(/The (\d+) joint papers average ([\d.]+) citations each. The other matched works average ([\d.]+)\. Jordy.*/,'I $1 articoli scritti insieme hanno in media $2 citazioni ciascuno. La media degli altri è $3. Jordy ha chiesto un follow-up più lungo.').replace(/Across (\d+) papers.*Another (\d+) references.*/,'Nei $1 articoli di Luca senza Jordy, ogni lavoro di Jordy Schol citato conta una volta per articolo. I lavori congiunti aggiungono $2 riferimenti. Non sappiamo chi abbia scelto le citazioni.').replace(/Of (\d+) papers matched.*OpenAlex, (\d+) cite.*That’s (\d+) references, including (\d+) from.*/,'Dei $1 lavori collegati all’ORCID di Jordy su OpenAlex, $2 citano Luca. Sono $3 riferimenti, di cui $4 in articoli senza Luca tra gli autori.').replace(/Compiled from ORCID.*?· (.*?) · Includes.*/,'Fonti: ORCID, Europe PMC e OpenAlex · $1 · Articoli, corrispondenza e capitoli di libri.');

@@ -11,6 +11,7 @@ This is the main folder for adding or replacing photographs, graphics and downlo
 | [images/clinical/](images/clinical/) | Clinical page portrait, hospital and clinical photographs |
 | [images/research/](images/research/) | Research project illustrations and diagrams |
 | [images/societies/](images/societies/) | Scientific society logos |
+| [images/friends/](images/friends/) | About page mentors, colleagues and collaborators; replace the named portrait placeholders. |
 | [images/shared/](images/shared/) | Photographs intentionally used on more than one page |
 | [originals/](originals/) | Full-resolution source photographs, organized into conferences, portraits, teams and travel. Not automatically displayed on the site. |
 | [documents/](documents/) | Downloadable CVs, one per language |
@@ -52,6 +53,7 @@ If a future Contact or Publications section needs a photograph, create `images/c
 
 - Homepage hero: edit the two-image `photos` array in [index.html](../index.html). Paths begin `assets/images/home/`.
 - Homepage carousel: copy an existing slide in [index.html](../index.html) and update the photo, alt text, headings, copy and links in both languages. Check carousel navigation and counts.
+- About collaborator portraits: replace the appropriately named WebP file in [images/friends/](images/friends/). See that folder's README for the exact filenames.
 - About stories: copy an entry in [data/stories.js](data/stories.js), update the `photo` path (relative to `assets/images/`, e.g. `about/2026-rome-story.webp`), and supply matching `en` and `it` arrays. The first string is the heading; subsequent strings are paragraphs.
 - Clinical and About page images: use the relevant page's existing image markup and change the `src` path, alt text and dimensions where necessary.
 - Society logos: add the logo under `images/societies/` and update the matching link and image in [index.html](../index.html).

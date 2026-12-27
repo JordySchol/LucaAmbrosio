@@ -138,7 +138,7 @@ document.querySelector('#dash').innerHTML=`
 <section class="panel"><small>Distribution</small><h2>Citation concentration</h2><b class="large">${pct(top10)}</b>of citations come from the ten most cited works.
 <div class="split">${blocks}</div><p>Top five · ${pct(top5)} &nbsp; / &nbsp; Next five · ${pct(top10-top5)} &nbsp; / &nbsp; Rest · ${pct(total-top10)}</p></section></div>
 <section class="panel" hidden id="publicationProfile"></section><section class="panel"><small>OpenAlex</small><h2>Publication impact</h2><div class="trio">${number((total/n).toFixed(1),'mean citations per work')}${number((c[Math.floor(n/2)]+c[Math.floor((n-1)/2)])/2,'median citations')}${number(c.filter(v=>v>=10).length,'works with 10+ citations')}</div><h3>Most cited works</h3>${ranks(d.top)}</section>
-<section class="panel"><small>Citation network</small><h2>Who cites Luca?</h2><p>${fmt(d.authors)} author profiles across ${fmt(d.network)} citing works. Affiliations span ${d.regions} countries and regions.</p>
+<section class="panel"><small>Citation network</small><h2>Who cites my work?</h2><p>${fmt(d.authors)} author profiles across ${fmt(d.network)} citing works. Affiliations span ${d.regions} countries and regions.</p>
 <div id="atlas"></div><div class="trio"><div><h3>Authors</h3>${lines(d.people)}</div><div id="countryRanks"><h3>Countries and regions</h3>${lines(d.countries.slice(0,6).map(([k,v])=>[region.of(k),v]))}</div><div><h3>Institutions</h3>${lines(d.institutions)}</div></div>
 <p class="note">Each citing work counts once per author, institution or region. Includes self-citations. ${fmt(d.geo)} works have affiliation locations.</p></section>
 <section class="panel"><small>Latest references</small><h2>Recent citations</h2><p class="note">Sorted by publication date of the citing work. Each row links the citing paper to one work it cites.</p>${events(d.recent.slice(0,10))}<div id="extra" hidden>${events(d.recent.slice(10))}</div><button id="more" aria-controls="extra" aria-expanded="false">Show 40 more ↓</button></section><section class="panel"><small>Publication impact</small><h2>How to improve the h-index</h2>
@@ -147,13 +147,13 @@ document.querySelector('#dash').innerHTML=`
 <section class="panel joke"><small>Rome × Isehara / The Jordy Schol effect</small><h2>Is Jordy good for citations?</h2>
 <div class="trio">${number(d.shared.length,'joint papers')}${number(joint,'citations to joint papers')}${number(d.refs.length,'references to Jordy without him on the citing team')}</div>
 <p style="margin-top:20px">The ${d.shared.length} joint papers average ${(joint/d.shared.length).toFixed(1)} citations each. The other matched works average ${((total-joint)/(n-d.shared.length)).toFixed(1)}. Jordy has requested a longer follow-up.</p>
-<p class="note">Across ${new Set(d.refs.map(x=>x[3])).size} papers with Luca and without Jordy, each reference to a distinct Jordy Schol work counts once per paper. Another ${d.withJ} references come from joint papers. Author lists cannot tell us who picked the references.</p>
+<p class="note">Across ${new Set(d.refs.map(x=>x[3])).size} papers I co-authored without Jordy, each reference to a distinct Jordy Schol work counts once per paper. Another ${d.withJ} references come from joint papers. Author lists cannot tell us who picked the references.</p>
 <details><summary>Joint papers and citations</summary>${ranks(d.shared)}</details><details><summary>Check the receipts (${d.refs.length})</summary>${events(d.refs.map(([t,k,v,u])=>['Reference',t,u,k,v]))}</details>
 <div class="return"><small>From Isehara to Rome</small><h2>Jordy sends his love back</h2>
-<p>Of ${d.jordyWorks} papers matched to Jordy’s ORCID in OpenAlex, ${back.length} cite Luca’s work. That’s ${refsFor(back)} references, including ${refsFor(solo)} from papers without Luca on the author list.</p>
-<p class="note">Open each list to see Jordy’s papers and the Luca papers they cite underneath. Counts depend on the reference lists available in OpenAlex.</p>
-<details><summary>Jordy’s papers without Luca (${solo.length})</summary>${returned(solo)}</details>
-<details><summary>Joint papers citing Luca’s work (${back.length-solo.length})</summary>${returned(back.filter(r=>r[3]))}</details></div></section>
+<p>Of ${d.jordyWorks} papers matched to Jordy’s ORCID in OpenAlex, ${back.length} cite my work. That’s ${refsFor(back)} references, including ${refsFor(solo)} from papers I didn’t co-author.</p>
+<p class="note">Open each list to see Jordy’s papers and which of my papers they cite. Counts depend on the reference lists available in OpenAlex.</p>
+<details><summary>Jordy’s papers without me (${solo.length})</summary>${returned(solo)}</details>
+<details><summary>Joint papers citing my work (${back.length-solo.length})</summary>${returned(back.filter(r=>r[3]))}</details></div></section>
 `;
 function drawStats(){
  const it=document.documentElement.lang==='it',L=(x,y)=>it?y:x;
@@ -193,7 +193,7 @@ function overview(){
  const it=document.documentElement.lang==='it',L=(a,b)=>it?b:a;
  const el=(tag,parent,txt,cl)=>{const a=document.createElement(tag);if(txt!=null)a.textContent=txt;if(cl)a.className=cl;parent.append(a);return a};
  document.querySelector('#noSelf').textContent=L('Excluding self-citations','Senza autocitazioni');
- document.querySelector('#countNote').textContent=L('Citations and h-index cover '+d.impact.length+' works matched to OpenAlex in this bibliography. The author profile may include other works. The adjusted count excludes '+stats.selfrefs+' references from papers co-authored by Luca, as identified in OpenAlex.','Citazioni e indice h si basano su '+d.impact.length+' lavori di questa bibliografia identificati in OpenAlex. Il profilo autore può includere altri lavori. Il conteggio senza autocitazioni esclude '+stats.selfrefs+' citazioni da lavori firmati anche da Luca, identificati in OpenAlex.');
+ document.querySelector('#countNote').textContent=L('Citations and h-index cover '+d.impact.length+' works matched to OpenAlex in this bibliography. The author profile may include other works. The adjusted count excludes '+stats.selfrefs+' references from papers I co-authored, as identified in OpenAlex.','Citazioni e indice h si basano su '+d.impact.length+' lavori di questa bibliografia identificati in OpenAlex. Il profilo autore può includere altri lavori. Il conteggio senza autocitazioni esclude '+stats.selfrefs+' citazioni da lavori che ho firmato, identificati in OpenAlex.');
  root.replaceChildren();
  const titles=[L('Co-author countries','Paesi dei coautori'),L('Journals','Riviste'),L('External co-authors','Coautori esterni')];
  el('small',root,L('Publication profile','Profilo delle pubblicazioni'));
@@ -241,7 +241,7 @@ function overview(){
  shape('text',g,{x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':16}).textContent=name.trim().split(/\s+/).map(part=>part.charAt(0).toUpperCase()).join('');
  const b=el('button',key);el('span',b,name);el('b',b,n);g.onclick=b.onclick=b.onfocus=()=>select(i)
  });
- hint.textContent=L('Top ten by papers with Luca. Larger circles mean more papers. Thicker lines indicate more shared papers between two co-authors. Select a name for counts. Authors with any recorded Campus Bio-Medico affiliation and '+stats.unknown+' without affiliations are excluded.','Primi dieci per pubblicazioni con Luca. La dimensione dei cerchi indica il numero di lavori, lo spessore delle linee i lavori in comune. Seleziona un nome per i dettagli. Esclusi gli autori con affiliazione al Campus Bio-Medico e '+stats.unknown+' senza affiliazione.');
+ hint.textContent=L('My ten most frequent co-authors. Larger circles mean more papers. Thicker lines indicate more shared papers between two co-authors. Select a name for counts. Authors with any recorded Campus Bio-Medico affiliation and '+stats.unknown+' without affiliations are excluded.','Primi dieci per pubblicazioni con me. La dimensione dei cerchi indica il numero di lavori, lo spessore delle linee i lavori in comune. Seleziona un nome per i dettagli. Esclusi gli autori con affiliazione al Campus Bio-Medico e '+stats.unknown+' senza affiliazione.');
  }
 }
 overview();
@@ -258,4 +258,4 @@ const more=document.querySelector('#more'),extra=document.querySelector('#extra'
 more.onclick=()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden));more.textContent=document.documentElement.lang==='it'?(extra.hidden?'Mostra altre 40 ↓':'Mostra meno ↑'):extra.hidden?'Show 40 more ↓':'Show fewer ↑';if(extra.hidden)more.scrollIntoView({block:'center'})};
 const obs=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}}));
 document.querySelectorAll('.panel').forEach(x=>obs.observe(x));
-</script><script src="site.js?v=36"></script><style>.journalBars>div{grid-template-columns:minmax(0,35%) minmax(0,1fr) 30px}.journalBars>div>div{box-sizing:border-box;min-width:0;width:100%;padding:12px 16px;overflow:hidden}.journalBars i{box-sizing:border-box;max-width:100%;margin:0;padding:0}.journalBars>div>b{text-align:right}@media(max-width:880px){.journalBars>div{grid-template-columns:minmax(0,48%) minmax(0,1fr) 22px}.journalBars>div>div{padding:10px 8px}}</style></html>
+</script><script src="site.js?v=37"></script><style>.journalBars>div{grid-template-columns:minmax(0,35%) minmax(0,1fr) 30px}.journalBars>div>div{box-sizing:border-box;min-width:0;width:100%;padding:12px 16px;overflow:hidden}.journalBars i{box-sizing:border-box;max-width:100%;margin:0;padding:0}.journalBars>div>b{text-align:right}@media(max-width:880px){.journalBars>div{grid-template-columns:minmax(0,48%) minmax(0,1fr) 22px}.journalBars>div>div{padding:10px 8px}}</style></html>

@@ -110,24 +110,46 @@ main .japan{grid-template-columns:1fr;gap:22px}
 #stories .storyCopy p:last-child{margin-bottom:0}
 }
 </style><style>
-@media screen{
-main .aboutProfileHero{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.65fr);align-items:center;gap:clamp(28px,5vw,76px);padding:clamp(24px,3vw,48px) 0;background:none;color:#113d37;border-radius:0;overflow:visible}
-main .aboutProfileHero>div{grid-column:2;grid-row:1;min-width:0;max-width:68ch}
-main .aboutProfileHero .headshot{grid-column:1;grid-row:1;width:min(90%,320px);max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;justify-self:center;border:5px solid #fffef9;border-radius:50%;outline:1px solid #9fbab0;outline-offset:6px;box-shadow:0 0 0 18px #dce9df60,0 14px 40px #15352918}
-main .aboutProfileHero h1{color:#113d37;font-size:clamp(38px,5vw,76px);line-height:1.05;margin:0 0 clamp(14px,2vw,24px)}
-main .aboutProfileHero p{color:#42615a;font-size:clamp(15px,1.15vw,18px);line-height:1.65;margin:0 0 12px}
-main .aboutProfileHero p:first-of-type{color:#113d37;font-size:clamp(17px,1.4vw,21px);font-weight:500;line-height:1.5;margin-bottom:16px}
-main .aboutProfileHero p:last-of-type{margin-bottom:0}
-main .aboutProfileHero small{color:#b15541}
-main .aboutProfileHero .links a{color:#113d37;border-color:#b7d2c4}
-main .aboutProfileHero .links a:hover{color:#b15541}
-@media(max-width:760px){
-main .aboutProfileHero{grid-template-columns:1fr;gap:26px;padding:30px 0 24px}
-main .aboutProfileHero .headshot{grid-column:1;grid-row:1;width:min(48vw,210px);border-width:4px;outline-offset:4px;box-shadow:0 0 0 12px #dce9df60,0 10px 24px #15352918}
-main .aboutProfileHero>div{grid-column:1;grid-row:2;max-width:none}
-main .aboutProfileHero h1{font-size:clamp(34px,8.5vw,58px);text-align:center;margin-bottom:18px}
-main .aboutProfileHero p{font-size:16px;line-height:1.6}
-main .aboutProfileHero p:first-of-type{font-size:18px}
+@media screen {
+html body main>#about-introduction {
+  display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr);
+  grid-template-areas:"portrait biography"; grid-template-rows:auto;
+  align-items:center; gap:clamp(28px,5vw,68px);
+  padding:clamp(24px,3vw,44px) 0; margin:0; width:100%; max-width:none;
+  background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible;
+  color:#113d37;
+}
+html body main>#about-introduction>.aboutBiography {
+  grid-area:biography; align-self:center; min-width:0; max-width:68ch;
+}
+html body main>#about-introduction>.headshot {
+  grid-area:portrait; align-self:center; justify-self:center;
+  width:min(88%,320px); max-width:100%; height:auto; aspect-ratio:1;
+  object-fit:cover; margin:0; border:5px solid #fffef9; border-radius:50%;
+  outline:1px solid #9fbab0; outline-offset:5px;
+  box-shadow:0 0 0 16px #dce9df60,0 14px 40px #15352918;
+}
+html body main>#about-introduction h1 {
+  color:#113d37; font:500 clamp(36px,4.9vw,72px)/1.08 Arial,sans-serif;
+  letter-spacing:-.055em; margin:0 0 18px; text-align:left;
+}
+html body main>#about-introduction p {
+  color:#42615a; font-size:clamp(15px,1.4vw,18px); line-height:1.65; margin:0 0 12px;
+}
+html body main>#about-introduction p:first-of-type {
+  color:#113d37; font-size:clamp(17px,1.6vw,21px); font-weight:500; line-height:1.5; margin-bottom:16px;
+}
+html body main>#about-introduction p:last-of-type {margin-bottom:0}
+@media (max-width:760px) {
+  html body main>#about-introduction {
+    grid-template-columns:minmax(0,1fr); grid-template-areas:"portrait" "biography";
+    gap:26px; padding:30px 0 24px;
+  }
+  html body main>#about-introduction>.headshot {width:min(48vw,210px);border-width:4px;outline-offset:4px}
+  html body main>#about-introduction>.aboutBiography {max-width:none}
+  html body main>#about-introduction h1 {font-size:clamp(34px,8.5vw,58px);text-align:center;margin-bottom:18px}
+  html body main>#about-introduction p {font-size:16px;line-height:1.6}
+  html body main>#about-introduction p:first-of-type {font-size:18px}
 }
 }
 </style><style>main .profileButtons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 28px}main .profileButtons a{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #cad6cc;border-radius:14px;background:#fffef9;color:#113d37;text-decoration:none;min-width:0}main .profileButtons a:hover{background:#e5eee7}main .profileButtons img{width:22px;height:22px;object-fit:contain;flex:none}main .profileButtons b{font-size:15px;flex:1}main .profileButtons svg{flex:none}main .academicProfiles{margin:24px 0 40px}@media(max-width:480px){main .profileButtons{grid-template-columns:repeat(2,minmax(0,1fr))}main .profileButtons a{padding:10px 8px;gap:6px}main .profileButtons b{font-size:13px}}</style><style>
@@ -170,7 +192,7 @@ main .aboutProfileHero .headshot:hover{filter:brightness(1.05)}
  #journey .stops button{font-size:clamp(10px,3vw,12px)}
 }
 </style></head><body><header class="mast"><a href="./" class="monogram" aria-label="Luca Ambrosio home">L<span class="expand">uca&nbsp;</span>A<span class="expand">mbrosio</span><span>.</span></a><div class="locale" role="group" aria-label="Language / Lingua"><button lang="en" data-code="EN" aria-pressed="true">English</button><button lang="it" data-code="IT" aria-pressed="false">Italiano</button></div><button type="button" aria-expanded="false" aria-controls="mainNav" id="menuBtn">Menu ☰</button><nav aria-label="Main" id="mainNav"><a aria-current="page" href="about.html">About</a><a href="clinical.html">Clinical</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></nav></header>
-<main><div class="hero aboutProfileHero"><div><h1>Luca Ambrosio</h1>
+<main><div class="hero aboutProfileHero" id="about-introduction"><div class="aboutBiography"><h1>Luca Ambrosio</h1>
 <p><span data-en>I’m Luca, an orthopaedic surgeon and researcher based in Rome, Italy.</span><span data-it hidden>Sono Luca, chirurgo ortopedico e ricercatore a Roma.</span></p><p><span data-en>My work as a clinician-scientist brings together orthopaedic surgery, translational research and the challenges we encounter in clinical practice.</span><span data-it hidden>Il mio lavoro di medico e ricercatore unisce la chirurgia ortopedica, la ricerca traslazionale e le sfide che affrontiamo nella pratica clinica.</span></p><p><span data-en>Today, I divide my time between clinical practice and research at Campus Bio-Medico, exploring how advances in regenerative medicine might change the way we understand and treat spinal disorders.</span><span data-it hidden>Oggi mi divido tra attività clinica e ricerca al Campus Bio-Medico, dove studio come i progressi della medicina rigenerativa possano cambiare il nostro modo di comprendere e curare le patologie vertebrali.</span></p><p><span data-en>What I particularly love about my work is the opportunity to keep learning, to challenge existing ideas and to work alongside people who share that curiosity.</span><span data-it hidden>Ciò che amo di più del mio lavoro è poter continuare a imparare, mettere in discussione le idee consolidate e lavorare al fianco di chi condivide la mia curiosità.</span></p></div>
 <img class="headshot" alt="Luca Ambrosio" width="400" height="400" fetchpriority="high" src="photos/luca.webp"></div><section class="academicProfiles"><small><span data-en>Connect &amp; explore</span><span data-it hidden>Contatti e profili scientifici</span></small><div class="profileButtons"><a href="https://www.linkedin.com/in/lucambrosio/?locale=en" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=linkedin.com&amp;sz=64" width="22" height="22" loading="lazy" alt=""><b>LinkedIn</b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b15541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 3h7v7M21 3l-11 11"/></svg></a><a href="https://orcid.org/0000-0003-2424-1274" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=orcid.org&amp;sz=64" width="22" height="22" loading="lazy" alt=""><b>ORCID</b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b15541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 3h7v7M21 3l-11 11"/></svg></a><a href="https://www.researchgate.net/profile/Luca-Ambrosio" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=researchgate.net&amp;sz=64" width="22" height="22" loading="lazy" alt=""><b>ResearchGate</b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b15541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 3h7v7M21 3l-11 11"/></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=57190212370" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=scopus.com&amp;sz=64" width="22" height="22" loading="lazy" alt=""><b>Scopus</b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b15541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 3h7v7M21 3l-11 11"/></svg></a></div></section>
 <section id="journey"><small><span data-en>People &amp; places / 07 cities</span><span data-it hidden>Persone e luoghi / 07 città</span></small><h2><span data-en>International experience</span><span data-it hidden>Esperienza internazionale</span></h2>
